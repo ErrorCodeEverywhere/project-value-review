@@ -21,6 +21,14 @@ The complete review starts with ten questions covering personal use, practical v
 
 ### Run it
 
+**Install from GitHub for Codex.** Run this in a project that has no existing `project-review` installation. This non-interactive command uses Node.js 22.20+ and the [skills CLI](https://github.com/vercel-labs/skills). It copies the default branch into `.agents/skills/project-review` in the current project. The version number pins the installer. For the exact release, use the [tagged source](https://github.com/ErrorCodeEverywhere/project-value-review/tree/v0.1.0-rc.1/skills/project-review) with the manual instructions below.
+
+~~~sh
+npx --yes skills@1.12.2 add ErrorCodeEverywhere/project-value-review --skill project-review -a codex -y --copy
+~~~
+
+**Manual install or pinned version**
+
 Copy [the complete skill folder](skills/project-review) into a skill root supported by your client. For clients that read `~/.agents/skills`, the following examples run from the extracted repository root. They stop when a destination already exists. Choose one method. Do not install a second copy over a working setup.
 
 **PowerShell**

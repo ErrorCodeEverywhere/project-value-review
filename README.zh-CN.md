@@ -21,6 +21,14 @@
 
 ## 如何使用
 
+**从 GitHub 安装到当前项目。** 先确认项目内没有同名技能。在项目根目录执行下面的命令，需 Node.js 22.20 或以上版本。安装器会自动从默认分支复制到 `.agents/skills/project-review`。版本号固定的是安装器。要固定技能版本，可以下载 [v0.1.0-rc.1 源码](https://github.com/ErrorCodeEverywhere/project-value-review/releases/tag/v0.1.0-rc.1) 后手动安装。
+
+~~~sh
+npx --yes skills@1.12.2 add ErrorCodeEverywhere/project-value-review --skill project-review -a codex -y --copy
+~~~
+
+**手动安装及调用**
+
 1. 只复制 [skills/project-review](skills/project-review) 整个目录到客户端支持的用户级技能目录。支持通用目录的客户端可使用 `~/.agents/skills/project-review/`。确认入口和两个相对引用都能读。已有同名技能或目录联接时先核对来源，避免覆盖。[安装命令](README.md#run-it)
 2. 开一个新会话，直接说“请用 $project-review 全面评审当前项目，说明保留什么、先验证什么、哪些应暂停、何时复评。保持只读，直接在聊天中回答。”
 3. 如需独立复评，第一轮先不给旧分，只交付首评。第二轮再发旧表。已经看到旧评时，应披露独立性的限制。
