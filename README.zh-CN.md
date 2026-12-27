@@ -84,4 +84,4 @@ python -I -B tools/verify.py
 
 ## 许可条款
 
-自 `v0.1.0-rc.2` 起，本项目按 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE) 源码可用许可发布（采用[原始 1.0 文本](https://github.com/the-shop/mitnc/blob/v1.0/LICENSE)并署名本项目版权）。第 2 条排除了 Anthropic 及其中定义的相关主体，同时在第 2(c) 条保留了独立用户为自身非 Anthropic 目的选择工具的权利。由于包含主体排除条款，本许可不符合 [OSI 开源定义第 5 条](https://opensource.org/osd)；此前以 MIT 发布的 [`v0.1.0-rc.1`](https://github.com/ErrorCodeEverywhere/project-value-review/blob/v0.1.0-rc.1/LICENSE) 仍适用原 MIT 许可。
+自 `v0.1.0-rc.2` 起，本项目按 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE) 源码可用许可发布（采用[原始 1.0 文本](https://github.com/the-shop/mitnc/blob/v1.0/LICENSE)并署名本项目版权）。第 2 条排除了 Anthropic 及其中定义的相关主体，同时在第 2(c) 条保留了独立用户为自身非 Anthropic 目的选择工具的权利。由于包含主体排除条款，本许可不符合 [OSI 开源定义第 5 条](https://opensource.org/osd)；此前按 MIT 许可分发的 `v0.1.0-rc.1` 副本仍适用原许可。
