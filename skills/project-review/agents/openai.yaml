@@ -1,0 +1,4 @@
+interface:
+  display_name: "项目综合评审"
+  short_description: "按十个维度独立评审项目，七档彩色评分、历史校准、置信度与投入建议"
+  default_prompt: "请用 $project-review 全面评审当前项目，先独立评分再对照历史，说明重要评级的依据与边界、是否继续投入及何时复评。只读，聊天交付。"

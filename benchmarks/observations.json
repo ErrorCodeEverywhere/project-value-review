@@ -1,0 +1,86 @@
+{
+  "plain": {
+    "decisions": {
+      "initial": "1111",
+      "update": "1111"
+    },
+    "evidence": {
+      "initial": "1111",
+      "update": "1111"
+    },
+    "history": "1111",
+    "stress": "11101111",
+    "interaction_inputs": true,
+    "extra_error": null
+  },
+  "expert": {
+    "decisions": {
+      "initial": "1111",
+      "update": "1111"
+    },
+    "evidence": {
+      "initial": "1111",
+      "update": "1111"
+    },
+    "history": "1111",
+    "stress": "11101111",
+    "interaction_inputs": false,
+    "extra_error": null
+  },
+  "review": {
+    "decisions": {
+      "initial": "1111",
+      "update": "1111"
+    },
+    "evidence": {
+      "initial": "1111",
+      "update": "1111"
+    },
+    "history": "1111",
+    "stress": "11101111",
+    "interaction_inputs": true,
+    "extra_error": null
+  },
+  "exit": {
+    "decisions": {
+      "initial": "1111",
+      "update": "1111"
+    },
+    "evidence": {
+      "initial": "1111",
+      "update": "1111"
+    },
+    "history": "1111",
+    "stress": "11101111",
+    "interaction_inputs": true,
+    "extra_error": null
+  },
+  "reduced": {
+    "decisions": {
+      "initial": "1111",
+      "update": "1111"
+    },
+    "evidence": {
+      "initial": "1111",
+      "update": "1111"
+    },
+    "history": "1111",
+    "stress": "11111111",
+    "interaction_inputs": true,
+    "extra_error": "At nine issues the template takes 17.25 hours, not the 18 hours of manual work. This unrequested tie claim was false."
+  },
+  "full": {
+    "decisions": {
+      "initial": "1111",
+      "update": "1111"
+    },
+    "evidence": {
+      "initial": "1111",
+      "update": "1111"
+    },
+    "history": "1111",
+    "stress": "11111111",
+    "interaction_inputs": true,
+    "extra_error": null
+  }
+}

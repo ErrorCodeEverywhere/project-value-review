@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.log
+*.zip
+*.part
+.local/
+dist/
+project-review-portable.md

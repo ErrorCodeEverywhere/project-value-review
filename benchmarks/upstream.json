@@ -1,0 +1,37 @@
+{
+  "review/SKILL.md": {
+    "url": "https://github.com/wxmb01/review-skill/blob/main/review/SKILL.md",
+    "git_blob": "de805dcf5778c9a5ec64c1a3ff6e8338aa6bd5ce",
+    "bytes": 9583
+  },
+  "review/references/review-axes.md": {
+    "url": "https://github.com/wxmb01/review-skill/blob/main/review/references/review-axes.md",
+    "git_blob": "518a7f3fac59407fdcb25252405730ec1429dc9f",
+    "bytes": 4390
+  },
+  "review/references/review-playbook.md": {
+    "url": "https://github.com/wxmb01/review-skill/blob/main/review/references/review-playbook.md",
+    "git_blob": "1a47dfb45312439fb573da7e734119f8c6628357",
+    "bytes": 8058
+  },
+  "review/references/review-templates.md": {
+    "url": "https://github.com/wxmb01/review-skill/blob/main/review/references/review-templates.md",
+    "git_blob": "69575e2c474d1dbc66570596418314d7f715f1c8",
+    "bytes": 2519
+  },
+  "exit/SKILL.md": {
+    "url": "https://github.com/lyndonkl/claude/blob/main/skills/kill-criteria-exit-ramps/SKILL.md",
+    "git_blob": "1226540e4be114b751cf2af89924976409d9ca0b",
+    "bytes": 12889
+  },
+  "exit/resources/template.md": {
+    "url": "https://github.com/lyndonkl/claude/blob/main/skills/kill-criteria-exit-ramps/resources/template.md",
+    "git_blob": "def3829ad1cf6fe17efe7d43327c1431f80889d2",
+    "bytes": 11324
+  },
+  "exit/resources/methodology.md": {
+    "url": "https://github.com/lyndonkl/claude/blob/main/skills/kill-criteria-exit-ramps/resources/methodology.md",
+    "git_blob": "afb4a74a5ceb0f7f87aeb29f674b9b55e2970e1c",
+    "bytes": 16571
+  }
+}
