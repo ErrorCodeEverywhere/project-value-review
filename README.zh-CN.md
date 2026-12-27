@@ -50,7 +50,7 @@ Codex 通过了本地评审。DeepSeek Harness 只验证到加载器和原生工
 
 从 `v0.1.0-rc.2` 起，项目采用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE)，属于源码可用许可。第 2 条排除了 Anthropic 及许可中定义的相关主体。第 2(c) 条保留了独立用户为自身、非 Anthropic 目的选择工具的权利。再分发时须保留许可通知与排除条款，具体以[许可全文](LICENSE)为准。
 
-本版采用[原始 1.0 文本](https://github.com/the-shop/mitnc/blob/v1.0/LICENSE)，仅替换项目版权署名。新版不提供另选标准 MIT 的选项，且不符合 [OSI 开源定义第 5 条](https://opensource.org/osd)。[已发布的 v0.1.0-rc.1](https://github.com/ErrorCodeEverywhere/project-value-review/blob/v0.1.0-rc.1/LICENSE) 仍按 MIT 许可提供，原有授权不受本次变更影响。
+本版采用[原始 1.0 文本](https://github.com/the-shop/mitnc/blob/v1.0/LICENSE)，仅替换项目版权署名。新版不提供另选标准 MIT 的选项，且不符合 [OSI 开源定义第 5 条](https://opensource.org/osd)。此前按 MIT 许可分发的 `v0.1.0-rc.1` 副本仍适用原许可。
 
 ## 文件导航
 
