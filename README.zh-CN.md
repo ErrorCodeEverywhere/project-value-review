@@ -2,7 +2,7 @@
 
 **在继续开发之前，先判断下一笔投入值不值得。**
 
-[English](README.md) · [评审案例](examples/software-review.md) · [竞品对照与回答](benchmarks/RESULTS.zh-CN.md) · [MIT 许可](LICENSE)
+[English](README.md) · [评审案例](examples/software-review.md) · [竞品对照与回答](benchmarks/RESULTS.zh-CN.md) · [MIT + NO CLAUDE · MITNC-1.0](LICENSE)
 
 适合已经有原型、用户记录或几轮开发历史的项目。仓库名是 `project-value-review`，调用名保留 `$project-review`。
 
@@ -21,7 +21,7 @@
 
 ## 如何使用
 
-**从 GitHub 安装到当前项目。** 先确认项目内没有同名技能。在项目根目录执行下面的命令，需 Node.js 22.20 或以上版本。安装器会自动从默认分支复制到 `.agents/skills/project-review`。版本号固定的是安装器。要固定技能版本，可以下载 [v0.1.0-rc.1 源码](https://github.com/ErrorCodeEverywhere/project-value-review/releases/tag/v0.1.0-rc.1) 后手动安装。
+**从 GitHub 安装到当前项目。** 先确认项目内没有同名技能。在项目根目录执行下面的命令，需 Node.js 22.20 或以上版本。安装器会自动从默认分支复制到 `.agents/skills/project-review`。版本号固定的是安装器。要固定技能版本，可以下载 [v0.1.0-rc.2 源码](https://github.com/ErrorCodeEverywhere/project-value-review/releases/tag/v0.1.0-rc.2) 后手动安装。
 
 ~~~sh
 npx --yes skills@1.12.2 add ErrorCodeEverywhere/project-value-review --skill project-review -a codex -y --copy
@@ -45,6 +45,12 @@ Codex 通过了本地评审。DeepSeek Harness 只验证到加载器和原生工
 六种方法在四个虚构案例及材料更新后的八次决定上全部一致。另一道开放题中，完整版与简化版都主动算出了模块交互差。接受等价算式时，普通提示词和两套竞品也拿到了全部检查项。完整版的回答最长。**本次没有证明它能提高决策准确率。**
 
 问题简单时，先用一句清楚的提示。项目跨过多次改版、旧评相互冲突或希望保留长期复查依据时，可以试用这套方法。[查看评测结果和限制](benchmarks/RESULTS.zh-CN.md)
+
+## 许可证
+
+从 `v0.1.0-rc.2` 起，项目采用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE)，属于源码可用许可。第 2 条排除了 Anthropic 及许可中定义的相关主体。第 2(c) 条保留了独立用户为自身、非 Anthropic 目的选择工具的权利。再分发时须保留许可通知与排除条款，具体以[许可全文](LICENSE)为准。
+
+本版采用[原始 1.0 文本](https://github.com/the-shop/mitnc/blob/v1.0/LICENSE)，仅替换项目版权署名。新版不提供另选标准 MIT 的选项，且不符合 [OSI 开源定义第 5 条](https://opensource.org/osd)。[已发布的 v0.1.0-rc.1](https://github.com/ErrorCodeEverywhere/project-value-review/blob/v0.1.0-rc.1/LICENSE) 仍按 MIT 许可提供，原有授权不受本次变更影响。
 
 ## 文件导航
 

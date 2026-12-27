@@ -52,7 +52,10 @@ def check_docs():
     require("name: project-review\n" in header and "description:" in header, "Skill metadata")
     for link in re.findall(r"\]\(([^)]+)\)", main):
         require((SKILL / link).resolve().is_relative_to(SKILL), "External skill dependency")
-    require("MIT License" in (ROOT / "LICENSE").read_text(encoding="utf8"), "License")
+    license_text = (ROOT / "LICENSE").read_text(encoding="utf8")
+    require(license_text == (SKILL / "LICENSE").read_text(encoding="utf8"), "Skill license drift")
+    require("LicenseRef-MITNC-1.0" in header and "LicenseRef-MITNC-1.0" in license_text, "License metadata")
+    require("2. NO CLAUDE EXCLUSION AND RESERVATION OF RIGHTS." in license_text, "Missing exclusion")
 
 
 def check_portable():
@@ -63,6 +66,12 @@ def check_portable():
         text = run(script)
         require(text.endswith("<!-- project-review complete -->\n"), "Incomplete export")
         require(text == run(SKILL / "scripts/portable_rules.py"), "Copy differs")
+        notice = isolated / "LICENSE"
+        require(text.count(notice.read_text(encoding="utf8").strip()) == 1, "Export license drift")
+        saved = notice.read_bytes()
+        notice.unlink()
+        run(script, expect_ok=False)
+        notice.write_bytes(saved)
         for name in ("SKILL.md", "references/rating-criteria.md", "references/evidence-and-decisions.md"):
             data = (isolated / name).read_bytes()
             require(hashlib.sha256(data).hexdigest() in text, "Missing digest " + name)

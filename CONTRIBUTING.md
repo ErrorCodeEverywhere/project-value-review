@@ -8,4 +8,4 @@ Start with one fictional decision that exposes a mistake. Include the goal, curr
 - Keep installable instructions in `skills/project-review`. Keep evaluation answers outside that folder. Avoid optimizing the rules against disclosed examples alone.
 - Run `python -I -B tools/verify.py` from the repository root. Include the check results and known limits. Existing observations describe specific past versions. Keep them intact and add new evidence separately.
 
-Changes should be your own or properly licensed. Contributions are intended for distribution under the [MIT License](LICENSE).
+Changes should be your own or properly licensed. Only submit contributions you can distribute under [MIT + NO CLAUDE (MITNC-1.0)](LICENSE), including its Section 2 exclusion. Preserve applicable third-party notices.
