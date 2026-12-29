@@ -10,6 +10,8 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills" / "project-review"
+LEVELS = ("🟤 极低", "🔴 低", "🟠 较低", "🟡 中", "🟢 较高", "🔵 高", "🟣 极高")
+STATES = ("⚪ 未验证", "⚪ 未开发", "➖ 不适用")
 
 
 def require(ok, issue):
@@ -58,6 +60,39 @@ def check_docs():
     require("2. NO CLAUDE EXCLUSION AND RESERVATION OF RIGHTS." in license_text, "Missing exclusion")
 
 
+def check_review_tables(text, expected, *, language="en"):
+    """Validate the order of the four ratings and the confidence paired with each."""
+    headers = {
+        "en": ("Now", "Plan", "Full vision", "Next investment"),
+        "zh": ("当前", "规划", "愿景", "下一笔投入的增量"),
+        "full": ("当前表现", "现行规划完成后的预期表现", "完整产品愿景实现后的潜在价值", "下一笔投入的增量价值"),
+    }
+    confidence_header = ("Confidence (now / plan / vision / next)" if language == "en"
+                         else "置信度（当前／规划／愿景／增量）")
+    confidence = ("充分", "有限", "薄弱", "Strong", "Limited", "Weak")
+    sizes = []
+    for table in re.findall(r"(?m)(?:^[ \t]*\|.*\|[ \t]*(?:\n|$))+", text):
+        rows = [[c.strip() for c in line.strip().split("|")[1:-1]]
+                for line in table.splitlines()]
+        header = rows[0]
+        if not any(c.startswith(("置信度", "Confidence")) for c in header):
+            continue
+        require(tuple(header[1:5]) == headers[language] and header[5:6] == [confidence_header],
+                "Incorrect review columns: " + str(header))
+        require(len(rows) >= 2 and all(len(r) == len(header) for r in rows), "Uneven review table")
+        data = rows[2:]
+        require(len({r[0] for r in data}) == len(data), "Duplicate review item")
+        sizes.append(len(data))
+        for row in data:
+            require(all(row), "Incomplete review row")
+            grades = [c.strip() for c in re.split(r"[/／]", row[5])]
+            require(len(grades) == 4, "Expected four confidence entries")
+            for rating, grade in zip(row[1:5], grades):
+                require(rating in (*LEVELS, *STATES), "Unknown example rating")
+                require(grade in (("—",) if rating in STATES else confidence), "Confidence mismatch")
+    require(sizes == expected, f"Expected review table sizes {expected}, found {sizes}")
+
+
 def check_dimensions(entry, rubric, guide, example):
     """Keep the declared scope, seven anchors and worked review in sync."""
     groups = re.findall(r"(?m)^ +[-*] \*\*(.+?)\*\*[^\S\n]+(.+?)。$", entry)
@@ -71,29 +106,19 @@ def check_dimensions(entry, rubric, guide, example):
     require(len(set(declared)) == 20, "Duplicate dimension")
     sections = re.split(r"(?m)^### \d+\. (.+)$", rubric)
     require(sections[1::2] == [name for name, _ in groups], "Rubric groups differ from entry")
-    levels = ["🟤 极低", "🔴 低", "🟠 较低", "🟡 中", "🟢 较高", "🔵 高", "🟣 极高"]
-    states = ("⚪ 未验证", "⚪ 未开发", "➖ 不适用")
     rated = []
     for section in sections[2::2]:
         body = section.split("\n## ", 1)[0]
         rows = [[cell.strip() for cell in line.strip("|").split("|")]
                 for line in body.splitlines() if line.startswith("|")]
-        require(len(rows) == 6 and rows[0][1:] == levels, "Expected ordered levels and four rubric rows")
+        require(len(rows) == 6 and tuple(rows[0][1:]) == LEVELS, "Expected ordered levels and four rubric rows")
         for row in rows[2:]:
             require(len(row) == 8 and all(row) and len(set(row[1:])) == 7, "Missing or repeated level")
             rated.append(row[0].split("，", 1)[0])
     require(rated == declared, "Missing or misplaced dimension in rubric")
-    block = example.split("## Whole project first\n", 1)[1].split("\n## ", 1)[0]
-    rows = [line.split("|")[1:-1] for line in block.splitlines() if line.startswith("|")][2:]
-    require(len(rows) == len({r[0].strip() for r in rows}) == 20, "Incomplete worked review")
-    for row in rows:
-        require(len(row) == 6 and all(c.strip() for c in row), "Incomplete example row")
-        confidence = [c.strip() for c in row[4].split("/")]
-        require(len(confidence) == 3, "Missing confidence in example")
-        for value, level in zip(row[1:4], confidence):
-            require(value.strip() in (*levels, *states), "Unknown example rating")
-            ungraded = value.strip() in states
-            require(level in (("—",) if ungraded else ("充分", "有限", "薄弱")), "Confidence mismatch")
+    check_review_tables(entry, [0], language="full")
+    check_review_tables(guide, [2], language="zh")
+    check_review_tables(example, [20, 2])
 
 
 def check_portable():
@@ -129,7 +154,11 @@ def main():
         SKILL / "SKILL.md", SKILL / "references/rating-criteria.md",
         ROOT / "README.zh-CN.md", ROOT / "examples/software-review.md",
     )))
-    print("Five groups, twenty dimensions, seven levels and example confidence OK")
+    check_review_tables((ROOT / "README.md").read_text(encoding="utf8"), [2])
+    for topic, size in (("game", 1), ("physical-product", 2), ("research", 1)):
+        path = ROOT / "examples" / (topic + "-review.md")
+        check_review_tables(path.read_text(encoding="utf8"), [size], language="zh")
+    print("Five groups, twenty dimensions, four ratings with confidence and seven levels OK")
     check_portable()
     print("Local links, tables, standalone copy, export and error cases OK")
     history = ROOT / "validation/measure.py"

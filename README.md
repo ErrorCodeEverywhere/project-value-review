@@ -12,16 +12,23 @@ A read-only [Agent Skill](https://agentskills.io/specification) for evaluating o
 
 Most review prompts tell you whether a feature is important or whether code looks clean. They rarely stop you from spending weeks rewriting something that already works.
 
-For example, in the [included software case](examples/software-review.md), a fictional lending desk handled 660 check-ins without error. Rewriting it would cost 90 hours to save at most 4, whereas fixing a smaller cross-branch bottleneck could save 13 hours net:
+In the [fictional lending desk example](examples/software-review.md), three desks handled 660 check-ins without error. A rewrite would cost 90 hours to save at most four in one year. The paused plan keeps check-in and adds station labels to returns, potentially saving 13 hours net over the same period. The full vision also lets volunteers identify items across renamed stations, provided all desks can read a stable identifier.
 
-| Proposal | Current performance | Planned outcome | Value of the next investment | Decision |
-|---|---|---|---|---|
-| Rewrite check-in | 🔵 高 High | 🔵 高 High | 🟤 极低 Minimal | Keep existing version; stop rewrite |
-| Add labels to returns | 🟡 中 Moderate | 🟢 较高 Above average | 🟢 较高 Above average | Limited rollout with a stop condition |
+| Proposal | Now | Plan | Full vision | Next investment | Confidence (now / plan / vision / next) | Decision |
+|---|---|---|---|---|---|---|
+| Rewrite check-in | 🔵 高 | 🔵 高 | 🔵 高 | 🟤 极低 | Strong / Strong / Limited / Strong | Keep existing check-in |
+| Add labels to returns | 🟡 中 | 🟢 较高 | 🔵 高 | 🟢 较高 | Strong / Limited / Weak / Limited | Keep paused until approved, then limit rollout to labels |
+
+In this excerpt, 🔵 高 means high, 🟢 较高 above average, 🟡 中 moderate and 🟤 极低 minimal. The pilot tested labels only. A conflicting catalog would weaken the case for the full vision.
 
 ## What a review produces
 
-Full reviews cover **20 dimensions in five groups**. Each row separates current performance, the expected outcome of the existing plan and the value of the next investment. Each judgment has its own confidence level. There is no weighted total.
+Full reviews cover **20 dimensions in five groups**. Both the project and its components use four rating columns, each with its own confidence level. There is no weighted total.
+
+1. **Current performance** covers what works today.
+2. **Planned outcome** estimates what the entire valid roadmap can deliver, even during a pause.
+3. **Full vision** estimates potential value if the intended capabilities work. The review names assumptions and what would undermine them. This rating does not predict delivery odds or guarantee adoption.
+4. **Next investment** compares the next specific commitment with the best feasible alternative, including risk, cost and the opportunity forgone.
 
 | Group | Four dimensions in a full review |
 |---|---|
@@ -36,7 +43,7 @@ Higher ratings mean more affordable upkeep, better control of risks, greater dif
 The [eight checks for prior work and alternatives](skills/project-review/references/evidence-and-decisions.md) inform these ratings. They add no extra points. Compare keeping, adopting, adapting and building for the same goal, then ask what other goal would lose the time or money. Count each cost once.
 
 - **Module-level investment decisions next:** connects individual components to observable outcomes, separating *what to do with existing work* (keep, reuse, retire) from *whether to fund the next step* (invest, validate first, defer, stop).
-- **Evidence and confidence separated:** plans require a concrete implementation path; speculative upside is listed separately; missing market or user evidence is marked unverified (`⚪ 未验证`) rather than guessed.
+- **Evidence limits.** Missing evidence gets an unverified status (`⚪ 未验证`). A compelling vision can coexist with a decision to defer investment. In older three-column reports, the last rating maps to the fourth column. Assess the vision independently.
 - **Blind-first historical calibration:** records an independent initial assessment before comparing against older reviews, preventing silent anchoring to outdated scores.
 
 ## Quick start
@@ -49,7 +56,7 @@ Requires Node.js 22.20+ and the [skills CLI](https://github.com/vercel-labs/skil
 npx --yes skills@1.12.2 add ErrorCodeEverywhere/project-value-review --skill project-review -a codex -y --copy
 ~~~
 
-The 20-dimension rubric is on the default branch. The [older tagged version (`v0.1.0-rc.2`)](https://github.com/ErrorCodeEverywhere/project-value-review/tree/v0.1.0-rc.2/skills/project-review) retains the earlier rubric.
+The four-column, 20-dimension rubric is on the default branch. The [older tagged version (`v0.1.0-rc.2`)](https://github.com/ErrorCodeEverywhere/project-value-review/tree/v0.1.0-rc.2/skills/project-review) retains the earlier rubric.
 
 <details>
 <summary>Manual install (PowerShell / macOS / Linux)</summary>

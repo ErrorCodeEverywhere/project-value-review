@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- Expanded full reviews to 20 dimensions in five groups. The three assessment columns, seven rating levels and per-cell confidence remain unchanged.
+- Expanded full reviews to 20 dimensions in five groups. Each row now rates current performance, the outcome of the existing plan, potential value if the full vision is realized and the next investment. Each has its own confidence level.
+- A pause limits action while an existing roadmap can still be evaluated. Earlier three-column reviews keep their original ratings, with investment mapped to the fourth column.
 - Added eight checks for prior work and alternatives. Reviews separate technical novelty from adoption value and compare mutually exclusive uses of limited resources.
 - Updated the worked example and offline checks. Earlier evaluation results remain tied to the versions tested.
 
