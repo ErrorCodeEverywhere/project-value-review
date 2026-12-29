@@ -15,20 +15,30 @@ This is an edited teaching example, separate from the comparison. A fictional le
 
 Seven levels, from 🟣 极高 (exceptional), 🔵 高 (high), 🟢 较高 (above average), 🟡 中 (moderate), 🟠 较低 (below average), 🔴 低 (low) to 🟤 极低 (minimal). ⚪ 未验证 means unverified, ⚪ 未开发 unbuilt, ➖ 不适用 out of scope. Confidence runs in column order. 充分 means strong, 有限 limited, 薄弱 weak and — ungraded.
 
-Scope is the first release at the three desks. Project-level added value concerns labels only. The benchmark is the best of keeping, adopting, adapting and building over one year. Commercial and personal outcomes cannot be inferred from volunteer logs.
+The 20 rows below cover one year at three fictional desks. The plan keeps check-in and adds station labels to returns. Added value compares that change with the best feasible way of handling the same returns. The opportunity-cost row asks which other project would lose the 12 hours. Higher ratings favor affordable upkeep, controlled risk, difficulty of matching the result and a better use of scarce resources. No costs are counted twice.
 
 | Dimension | Now | Planned | Added value | Confidence | What would change the assessment |
 |---|---|---|---|---|---|
-| Personal use | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | — / — / — | Personal repeated-use record |
+| Strength of need | 🟢 较高 | 🟢 较高 | ➖ 不适用 | 有限 / 有限 / — | Five of 20 weekly cross-site returns require help. The plan addresses this need without changing its underlying frequency assumption. |
 | Practical value | 🟡 中 | 🟢 较高 | 🟢 较高 | 充分 / 有限 / 有限 | Check duplicate returns across cycles |
+| Personal use | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | — / — / — | Volunteer activity cannot establish the owner's own use. |
+| Learning and skill growth | ➖ 不适用 | ➖ 不适用 | ➖ 不适用 | — / — / — | The brief sets no personal training goal. |
+| Development feasibility | 🟢 较高 | 🟢 较高 | 🟡 中 | 有限 / 有限 / 有限 | Ten pilot cases worked. Confirm staff availability for the 12-hour rollout. |
 | Engineering | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | — / — / — | Inspect integration and failure recovery |
+| Maintenance and operating costs | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | — / — / — | The estimate includes support but gives no recurring budget or peak load. |
+| Risk and safety | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | — / — / — | All options assume the same protections. Verify incorrect-item handling and recovery before removing supervision. |
 | Innovation | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | — / — / — | Compare the closest implementation |
 | Research | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | — / — / — | Specify a testable question and control |
+| Evidence quality and validation maturity | 🟡 中 | 🟡 中 | ⚪ 未验证 | 有限 / 有限 / — | The logs and pilot cover actual desk work in the scenario. Independent replication and sustained savings remain untested. |
+| Technical barriers to replication | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | — / — / — | A buyer's integration cost does not establish a competitor's cost to reproduce the effect. |
 | Competition | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | — / — / — | Observe actual switching |
 | Profitability | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | — / — / — | Measure transactions and service cost |
 | Acquisition | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | — / — / — | Establish buyer demand and transferability |
 | Open source | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | — / — / — | Check redistribution and external setup |
+| Future potential | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | — / — / — | A frequency range alone cannot establish how labels will fare after a platform change. |
+| Strategic synergies | ➖ 不适用 | ➖ 不适用 | ➖ 不适用 | — / — / — | The brief covers only one project. |
 | Portfolio | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | — / — / — | Establish individual ownership and contribution |
+| Opportunity cost | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | — / — / — | The best competing use of the same staff time is unknown. |
 
 ## Decisions by component
 
@@ -42,6 +52,8 @@ Same release, desks, year and confidence order. The planned column assumes retai
 The rewrite loses at least 86 hours against keeping the existing flow. There is no head-to-head proof of exceptional performance. Reopen the decision if the current version starts misrecording returns or maintenance changes materially.
 
 For returns, 5 × 50 × 0.1 = 25 hours saved before implementation. Net hours versus manual selection are 0 for keeping, 13 for labels, −10 for adoption and −55 for building. At the stated frequency bounds labels save 6.75 to 19.25 hours **if effectiveness persists**. Two weeks do not establish that. There is no evidence that rewriting check-in helps labels work.
+
+**Opportunity-cost sensitivity.** At the central estimate, a mutually exclusive project that uses the same 12 staff hours and saves 15 hours net over the year would beat labels by 2 hours. This is a hypothetical threshold example. The desk has yet to identify such a project. Subtracting the 12 hours again would double-count the investment.
 
 ## Decision and next review
 

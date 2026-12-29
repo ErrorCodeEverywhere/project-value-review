@@ -58,6 +58,44 @@ def check_docs():
     require("2. NO CLAUDE EXCLUSION AND RESERVATION OF RIGHTS." in license_text, "Missing exclusion")
 
 
+def check_dimensions(entry, rubric, guide, example):
+    """Keep the declared scope, seven anchors and worked review in sync."""
+    groups = re.findall(r"(?m)^ +[-*] \*\*(.+?)\*\*[^\S\n]+(.+?)。$", entry)
+    require(len(groups) == len({name for name, _ in groups}) == 5, "Expected five review groups")
+    declared = []
+    for group, names in groups:
+        items = names.split("、")
+        require(len(items) == 4, "Expected four dimensions in " + group)
+        require(f"| {group} | {names} |" in guide, "Guide differs from skill: " + group)
+        declared.extend(items)
+    require(len(set(declared)) == 20, "Duplicate dimension")
+    sections = re.split(r"(?m)^### \d+\. (.+)$", rubric)
+    require(sections[1::2] == [name for name, _ in groups], "Rubric groups differ from entry")
+    levels = ["🟤 极低", "🔴 低", "🟠 较低", "🟡 中", "🟢 较高", "🔵 高", "🟣 极高"]
+    states = ("⚪ 未验证", "⚪ 未开发", "➖ 不适用")
+    rated = []
+    for section in sections[2::2]:
+        body = section.split("\n## ", 1)[0]
+        rows = [[cell.strip() for cell in line.strip("|").split("|")]
+                for line in body.splitlines() if line.startswith("|")]
+        require(len(rows) == 6 and rows[0][1:] == levels, "Expected ordered levels and four rubric rows")
+        for row in rows[2:]:
+            require(len(row) == 8 and all(row) and len(set(row[1:])) == 7, "Missing or repeated level")
+            rated.append(row[0].split("，", 1)[0])
+    require(rated == declared, "Missing or misplaced dimension in rubric")
+    block = example.split("## Whole project first\n", 1)[1].split("\n## ", 1)[0]
+    rows = [line.split("|")[1:-1] for line in block.splitlines() if line.startswith("|")][2:]
+    require(len(rows) == len({r[0].strip() for r in rows}) == 20, "Incomplete worked review")
+    for row in rows:
+        require(len(row) == 6 and all(c.strip() for c in row), "Incomplete example row")
+        confidence = [c.strip() for c in row[4].split("/")]
+        require(len(confidence) == 3, "Missing confidence in example")
+        for value, level in zip(row[1:4], confidence):
+            require(value.strip() in (*levels, *states), "Unknown example rating")
+            ungraded = value.strip() in states
+            require(level in (("—",) if ungraded else ("充分", "有限", "薄弱")), "Confidence mismatch")
+
+
 def check_portable():
     with tempfile.TemporaryDirectory() as tmp:
         isolated = Path(tmp) / "project-review"
@@ -87,6 +125,11 @@ def check_portable():
 
 def main():
     check_docs()
+    check_dimensions(*(p.read_text(encoding="utf8") for p in (
+        SKILL / "SKILL.md", SKILL / "references/rating-criteria.md",
+        ROOT / "README.zh-CN.md", ROOT / "examples/software-review.md",
+    )))
+    print("Five groups, twenty dimensions, seven levels and example confidence OK")
     check_portable()
     print("Local links, tables, standalone copy, export and error cases OK")
     history = ROOT / "validation/measure.py"

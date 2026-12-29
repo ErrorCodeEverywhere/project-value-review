@@ -21,7 +21,20 @@ For example, in the [included software case](examples/software-review.md), a fic
 
 ## What a review produces
 
-- **Ten project-level dimensions first:** personal use, practical product value, engineering quality, technical innovation, research value, competitiveness, commercial viability, acquisition potential, open-source/public readiness, and portfolio value—with no arbitrary weighted total score hiding trade-offs.
+Full reviews cover **20 dimensions in five groups**. Each row separates current performance, the expected outcome of the existing plan and the value of the next investment. Each judgment has its own confidence level. There is no weighted total.
+
+| Group | Four dimensions in a full review |
+|---|---|
+| Demand and personal value | Strength of need, practical product value, sustained personal use, personal learning and skill growth |
+| Development and operations | Development feasibility, architecture and engineering quality, maintenance and operating costs, risk and safety |
+| Innovation and validation | Technical innovation, research value, evidence quality and validation maturity, technical barriers to replication |
+| Market and distribution | Competitiveness, commercial viability and profit, sale or acquisition potential, open-source adoption |
+| Long-term choices | Future potential, strategic synergies, portfolio and career value, opportunity cost |
+
+Higher ratings mean more affordable upkeep, better control of risks, greater difficulty matching the result and a better use of scarce resources. A serious unresolved risk can block rollout regardless of the other ratings. The [rubric](skills/project-review/references/rating-criteria.md) distinguishes project validation from confidence in the review. A well-documented negative result can have strong evidence.
+
+The [eight checks for prior work and alternatives](skills/project-review/references/evidence-and-decisions.md) inform these ratings. They add no extra points. Compare keeping, adopting, adapting and building for the same goal, then ask what other goal would lose the time or money. Count each cost once.
+
 - **Module-level investment decisions next:** connects individual components to observable outcomes, separating *what to do with existing work* (keep, reuse, retire) from *whether to fund the next step* (invest, validate first, defer, stop).
 - **Evidence and confidence separated:** plans require a concrete implementation path; speculative upside is listed separately; missing market or user evidence is marked unverified (`⚪ 未验证`) rather than guessed.
 - **Blind-first historical calibration:** records an independent initial assessment before comparing against older reviews, preventing silent anchoring to outdated scores.
@@ -36,7 +49,7 @@ Requires Node.js 22.20+ and the [skills CLI](https://github.com/vercel-labs/skil
 npx --yes skills@1.12.2 add ErrorCodeEverywhere/project-value-review --skill project-review -a codex -y --copy
 ~~~
 
-*(To pin an exact release instead of the default branch, download the [tagged source (`v0.1.0-rc.2`)](https://github.com/ErrorCodeEverywhere/project-value-review/tree/v0.1.0-rc.2/skills/project-review) and install manually below.)*
+The 20-dimension rubric is on the default branch. The [older tagged version (`v0.1.0-rc.2`)](https://github.com/ErrorCodeEverywhere/project-value-review/tree/v0.1.0-rc.2/skills/project-review) retains the earlier rubric.
 
 <details>
 <summary>Manual install (PowerShell / macOS / Linux)</summary>
@@ -71,7 +84,9 @@ fi
 
 Start a fresh session in your project and ask:
 
-> Use $project-review to assess this project. What should I keep, fund, test, or stop? Use only the material I provide. Reply in English and keep the project read-only.
+> Use $project-review for a full review of this project. Compare it with existing alternatives. What should I keep, fund, test or stop? Reply in English and keep the project read-only.
+
+For an offline review, ask the agent to use only the supplied materials. It should flag any missing external comparisons.
 
 For cleaner historical calibration, request the initial review in turn 1 and share any prior report in turn 2.
 
@@ -79,7 +94,7 @@ For cleaner historical calibration, request the initial review in turn 1 and sha
 
 ## Evaluation & honest limits
 
-We ran a controlled pilot comparing six approaches—plain prompt, structured prompt, two external review skills, an ablated version, and the full `project-review` skill—across four fictional cases, evidence updates, and an exploratory interaction case.
+The recorded pilot used the earlier rubric. It compared six approaches across four fictional cases, evidence updates and an exploratory interaction case. The results do not establish how well the 20-dimension version performs.
 
 - **Key finding:** All six methods made the same eight go/no-go decisions on the core cases. On the exploratory case, the full and ablated skills laid out module interaction arithmetic explicitly, while plain and external methods reached equivalent checks under a looser arithmetic interpretation. The full skill also produced the longest output.
 - **What this means in practice:** The pilot does **not** prove higher decision accuracy over a well-crafted short prompt. Use a quick prompt for straightforward, one-off questions. Reach for `project-review` when a project spans multiple iterations, has conflicting past assessments, or needs a structured, auditable decision trail across engineering, research, and career trade-offs.

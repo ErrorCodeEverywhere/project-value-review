@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Expanded full reviews to 20 dimensions in five groups. The three assessment columns, seven rating levels and per-cell confidence remain unchanged.
+- Added eight checks for prior work and alternatives. Reviews separate technical novelty from adoption value and compare mutually exclusive uses of limited resources.
+- Updated the worked example and offline checks. Earlier evaluation results remain tied to the versions tested.
+
 ## [0.1.0-rc.2](https://github.com/ErrorCodeEverywhere/project-value-review/releases/tag/v0.1.0-rc.2) · 2026-12-27 · Pre-release
 
 - Adopted the source-available [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE) for this version. Copies previously distributed under MIT retain their original license.
