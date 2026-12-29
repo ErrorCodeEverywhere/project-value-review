@@ -21,7 +21,11 @@
 
 ## 评审会给出什么
 
-完整评审先用一段短摘要说明取舍、依据和最大疑点。摘要后直接给出 **5 组 20 个维度的整体评价表**，紧接模块或候选项表。调查、实验、反例与路线比较放在表后。结尾只总结决定、改判条件和下一次复评的依据。
+评分前先确认每项成果的名称、版本、使用场景和验收目标。短摘要之后直接看表，详细证据、反例和路线在表后，最后总结取舍与复评条件。
+
+- **一个产品。** 先用 5 组 20 个维度评价整体，再看各模块如何影响同一个交付结果。
+- **多个独立项目。** 先按项目名称横向对比，再给每个项目各一张 20 维五列表。十个独立项目就有十张表、200 行维度判断。批次和方向只作归类，不打共同分、不求平均。
+- **混合清单。** 分出独立项目，再将各模块归回所属产品。每张表都注明对象、版本、场景和可行替代。共用技术或同一个用户不能证明它们可以合评。
 
 整体、模块和复评沿用五列，前四列按七档评级，第五列写资源用量。逐列注明置信度，不计算加权总分。
 
@@ -104,7 +108,7 @@ python -I -B tools/verify.py
 ## 文件导航
 
 - **核心规则：** [SKILL.md](skills/project-review/SKILL.md) · [评分标准](skills/project-review/references/rating-criteria.md) · [证据与决策](skills/project-review/references/evidence-and-decisions.md)
-- **示例评审：** [软件项目](examples/software-review.md) · [科研课题](examples/research-review.md) · [合作桌游](examples/game-review.md) · [实体产品](examples/physical-product-review.md)
+- **示例评审：** [两个独立项目](examples/independent-projects.md) · [软件项目](examples/software-review.md) · [科研课题](examples/research-review.md) · [合作桌游](examples/game-review.md) · [实体产品](examples/physical-product-review.md)
 - **评测与文档：** [竞品对照评测](benchmarks/RESULTS.zh-CN.md) · [历史校准实验](validation/protocol.md) · [反馈与贡献](CONTRIBUTING.md) · [版本记录](CHANGELOG.md)
 
 ## 许可条款

@@ -140,6 +140,33 @@ def check_report_layout(text, *, full):
     require(integration and not integration.startswith("#"), "Explain the choice to integrate or abstain")
 
 
+def check_independent_projects(text, dimensions, expected_names):
+    """Each comparison row must trace to one named, complete assessment in this example."""
+    blocks = re.split(r"\n\s*\n", text.strip())
+    require(len(blocks) > 5 and blocks[1].startswith("**摘要。**") and
+            blocks[2] == "## 横向对比" and blocks[5].startswith("| 项目与版本 |"),
+            "The first assessment must name the independent projects")
+    tables = [b for b in blocks if b.startswith("|")]
+    require(len(tables) == 1 + len(expected_names), "Missing project or extra pooled table")
+    overview = [[c.strip() for c in line.strip("|").split("|")]
+                for line in tables[0].splitlines()[2:]]
+    require([r[0] for r in overview] == expected_names and
+            all(len(r) == 5 and all(r) for r in overview), "Project names or use cases missing")
+    require([b for b in blocks if b.startswith("## ")] ==
+            ["## 横向对比", *["## " + n for n in expected_names], "## 证据与取舍", "## 最终建议与下次复评"],
+            "Unexpected assessment scope or section order")
+    for i, (summary, table) in enumerate(zip(overview, tables[1:])):
+        pos = 6 + i * 3
+        require(blocks[pos] == "## " + summary[0] and "场景" in blocks[pos + 1] and
+                blocks[pos + 2] == table, "Table needs its own project, version and scenario")
+        check_review_tables(table, [len(dimensions)], language="zh")
+        rows = [[c.strip() for c in line.strip("|").split("|")]
+                for line in table.splitlines()[2:]]
+        require([row[0] for row in rows] == dimensions, "Missing or misattributed project dimension")
+        practical = rows[dimensions.index("产品实用价值")]
+        require([practical[1], practical[3]] == summary[2:4], "Summary ratings differ from project table")
+
+
 def check_dimensions(entry, rubric, guide, example):
     """Keep the declared scope, seven anchors and worked review in sync."""
     groups = re.findall(r"(?m)^ +[-*] \*\*(.+?)\*\*[^\S\n]+(.+?)。$", entry)
@@ -167,6 +194,7 @@ def check_dimensions(entry, rubric, guide, example):
     check_review_tables(guide, [2], language="zh")
     check_review_tables(example, [20, 2])
     check_report_layout(example, full=True)
+    return declared
 
 
 def check_portable():
@@ -198,10 +226,13 @@ def check_portable():
 
 def main():
     check_docs()
-    check_dimensions(*(p.read_text(encoding="utf8") for p in (
+    dimensions = check_dimensions(*(p.read_text(encoding="utf8") for p in (
         SKILL / "SKILL.md", SKILL / "references/rating-criteria.md",
         ROOT / "README.zh-CN.md", ROOT / "examples/software-review.md",
     )))
+    projects = (ROOT / "examples/independent-projects.md").read_text(encoding="utf8")
+    check_independent_projects(projects, dimensions, ["器材核对器 1.0", "口述计时器 2.0"])
+    print("Separate project identities, 20 dimensions per project and cross-table ratings OK")
     check_review_tables((ROOT / "README.md").read_text(encoding="utf8"), [2])
     for topic, size in (("game", 1), ("physical-product", 2), ("research", 1)):
         path = ROOT / "examples" / (topic + "-review.md")

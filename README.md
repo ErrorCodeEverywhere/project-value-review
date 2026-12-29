@@ -23,7 +23,11 @@ In this excerpt, 🔵 高 means high, 🟢 较高 above average, 🟡 中 modera
 
 ## What a review produces
 
-A short summary gives the recommendation, strongest evidence and main uncertainty. The first table immediately assesses the **20 dimensions in five groups**. The component table follows. Detailed research, experiments, counterexamples and alternatives come after both tables. The conclusion states what to do and when to reconsider.
+Before rating anything, identify each project, version, use case and acceptance criterion. A short decision summary leads straight to the assessment tables. Evidence and alternatives follow the tables. Close with actions and review triggers.
+
+- **One product.** Assess the product across 20 dimensions in five groups, then judge how each component affects the shared outcome.
+- **Independent projects.** Start with a named comparison, then give each project its own 20-row, five-column assessment. Ten projects need ten assessments. Never pool or average ratings for a batch or theme.
+- **Mixed lists.** Separate the projects first and keep each module with its parent. Shared technology or users alone do not establish a common deliverable. Name the project, version, use case and alternative beside every assessment.
 
 Project, component and follow-up reviews use five columns. The first four use a seven-level scale. The fifth lists resources. Each has its own confidence level. There is no weighted total.
 
@@ -140,7 +144,7 @@ Pass the generated `project-review-portable.md` to your client alongside your re
 ## Repository guide
 
 - **Core rules:** [SKILL.md](skills/project-review/SKILL.md) · [Rating criteria](skills/project-review/references/rating-criteria.md) · [Evidence & decisions](skills/project-review/references/evidence-and-decisions.md)
-- **Example reviews:** [Software](examples/software-review.md) · [Research](examples/research-review.md) · [Tabletop game](examples/game-review.md) · [Physical product](examples/physical-product-review.md)
+- **Example reviews:** [Independent projects](examples/independent-projects.md) · [Software](examples/software-review.md) · [Research](examples/research-review.md) · [Tabletop game](examples/game-review.md) · [Physical product](examples/physical-product-review.md)
 - **Evaluation & docs:** [Benchmark comparison](benchmarks/README.md) · [Calibration protocol](validation/protocol.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md)
 
 ## Licence

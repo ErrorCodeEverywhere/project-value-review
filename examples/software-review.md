@@ -4,7 +4,7 @@
 
 ## Whole-project assessment
 
-Three fictional lending desks, year one. Compare station labels with manual selection. All rows share one 12-hour estimate where indicated. The vision assumes readable, stable identifiers across renamed stations. Practical value covers unaided returns. Novelty, delivery odds and profit require separate evidence.
+One fictional lending system, pilot version 1, year one at three desks. Check-in and returns share the goal of letting volunteers handle items correctly without help. Compare station labels with manual selection. All rows share one 12-hour estimate where indicated. The vision assumes readable, stable identifiers across renamed stations. Practical value covers unaided returns. Novelty, delivery odds and profit require separate evidence.
 
 **Seven levels** · 🟣 极高 exceptional · 🔵 高 high · 🟢 较高 above average · 🟡 中 moderate · 🟠 较低 below average · 🔴 低 low · 🟤 极低 minimal · ⚪ 未验证 unverified · ⚪ 未开发 unbuilt · ➖ 不适用 outside scope. Confidence in column order is 充分 strong, 有限 limited, 薄弱 weak or — ungraded.
 
@@ -33,7 +33,7 @@ Three fictional lending desks, year one. Compare station labels with manual sele
 
 ## Component priorities for the lending desks
 
-**Ranking basis.** For these three desks, rank by first-year time saved over the current workflow, subject to correct returns and supervisor fallback. No numerical weights. Novelty and sale value are excluded. Labels lead only if the pilot savings persist. Effort includes verification and support. Confidence follows column order.
+**Ranking basis.** For the lending system pilot version 1 at these three desks, rank by first-year time saved over the current workflow, subject to correct returns and supervisor fallback. No numerical weights. Novelty and sale value are excluded. Labels lead only if the pilot savings persist. Effort includes verification and support. Confidence follows column order.
 
 | Component and proposal | Now | Plan | Full vision | Expected net benefit | Effort and implementation cost | Confidence (now / plan / vision / net benefit / cost) | Decision |
 |---|---|---|---|---|---|---|---|

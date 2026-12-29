@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Identify projects and components before scoring. Independent projects get a named comparison and a complete assessment each. A new worked example and offline checks guard against pooled ratings, missing dimensions and misattributed rows.
+
 - Full reviews cover 20 dimensions in five groups. Project, component and follow-up tables separate current performance, planned outcome, full vision, expected net benefit and implementation cost. Each has its own confidence level.
 - The fourth column rates the proposed work against the best feasible alternative after costs. The fifth reports resources in their original units. Old ratings cannot establish how much work a proposal requires.
 - A pause limits action while an existing roadmap can still be evaluated. Compare earlier investment ratings only when their scope and assumptions match.
