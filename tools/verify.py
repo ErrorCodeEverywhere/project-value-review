@@ -61,14 +61,15 @@ def check_docs():
 
 
 def check_review_tables(text, expected, *, language="en"):
-    """Validate the order of the four ratings and the confidence paired with each."""
+    """Check four ratings, a separate resource estimate and five confidence entries."""
     headers = {
-        "en": ("Now", "Plan", "Full vision", "Next investment"),
-        "zh": ("当前", "规划", "愿景", "下一笔投入的增量"),
-        "full": ("当前表现", "现行规划完成后的预期表现", "完整产品愿景实现后的潜在价值", "下一笔投入的增量价值"),
+        "en": ("Now", "Plan", "Full vision", "Expected net benefit", "Effort and implementation cost"),
+        "zh": ("当前", "规划", "愿景", "追加研发的预期净收益", "所需投入与实现成本"),
+        "full": ("当前表现", "现行规划完成后的预期表现", "完整产品愿景实现后的潜在价值",
+                 "追加研发的预期净收益", "所需投入与实现成本"),
     }
-    confidence_header = ("Confidence (now / plan / vision / next)" if language == "en"
-                         else "置信度（当前／规划／愿景／增量）")
+    confidence_header = ("Confidence (now / plan / vision / net benefit / cost)" if language == "en"
+                         else "置信度（当前／规划／愿景／净收益／成本）")
     confidence = ("充分", "有限", "薄弱", "Strong", "Limited", "Weak")
     sizes = []
     for table in re.findall(r"(?m)(?:^[ \t]*\|.*\|[ \t]*(?:\n|$))+", text):
@@ -77,7 +78,7 @@ def check_review_tables(text, expected, *, language="en"):
         header = rows[0]
         if not any(c.startswith(("置信度", "Confidence")) for c in header):
             continue
-        require(tuple(header[1:5]) == headers[language] and header[5:6] == [confidence_header],
+        require(tuple(header[1:6]) == headers[language] and header[6:7] == [confidence_header],
                 "Incorrect review columns: " + str(header))
         require(len(rows) >= 2 and all(len(r) == len(header) for r in rows), "Uneven review table")
         data = rows[2:]
@@ -85,11 +86,22 @@ def check_review_tables(text, expected, *, language="en"):
         sizes.append(len(data))
         for row in data:
             require(all(row), "Incomplete review row")
-            grades = [c.strip() for c in re.split(r"[/／]", row[5])]
-            require(len(grades) == 4, "Expected four confidence entries")
-            for rating, grade in zip(row[1:5], grades):
+            grades = [c.strip() for c in re.split(r"[/／]", row[6])]
+            require(len(grades) == 5, "Expected five confidence entries")
+            for position, (rating, grade) in enumerate(zip(row[1:5], grades[:4]), start=1):
+                if position == 4:
+                    rating = re.sub(r"\s*(?:（[^（）]+）|\([^()]+\))$", "", rating)
                 require(rating in (*LEVELS, *STATES), "Unknown example rating")
                 require(grade in (("—",) if rating in STATES else confidence), "Confidence mismatch")
+            cost = row[5]
+            if cost in ("⚪ 未验证", "➖ 不适用"):
+                require(grades[4] == "—", "Cost status cannot have a confidence grade")
+            else:
+                # All currently priced examples quote labor in staff-hours.
+                require(not cost.startswith((*LEVELS, *STATES)) and
+                        re.search(r"\d+\s*(?:人时|staff-hours\b)", cost),
+                        "Expected an effort estimate with units in the example")
+                require(grades[4] in confidence, "Missing confidence for the effort estimate")
     require(sizes == expected, f"Expected review table sizes {expected}, found {sizes}")
 
 
@@ -158,7 +170,7 @@ def main():
     for topic, size in (("game", 1), ("physical-product", 2), ("research", 1)):
         path = ROOT / "examples" / (topic + "-review.md")
         check_review_tables(path.read_text(encoding="utf8"), [size], language="zh")
-    print("Five groups, twenty dimensions, four ratings with confidence and seven levels OK")
+    print("Five groups, twenty dimensions, four ratings, separate cost and five confidence entries OK")
     check_portable()
     print("Local links, tables, standalone copy, export and error cases OK")
     history = ROOT / "validation/measure.py"

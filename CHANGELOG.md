@@ -2,8 +2,9 @@
 
 ## Unreleased
 
-- Expanded full reviews to 20 dimensions in five groups. Each row now rates current performance, the outcome of the existing plan, potential value if the full vision is realized and the next investment. Each has its own confidence level.
-- A pause limits action while an existing roadmap can still be evaluated. Earlier three-column reviews keep their original ratings, with investment mapped to the fourth column.
+- Full reviews cover 20 dimensions in five groups. Project, component and follow-up tables separate current performance, planned outcome, full vision, expected net benefit and implementation cost. Each has its own confidence level.
+- The fourth column rates the proposed work against the best feasible alternative after costs. The fifth reports resources in their original units. Old ratings cannot establish how much work a proposal requires.
+- A pause limits action while an existing roadmap can still be evaluated. Compare earlier investment ratings only when their scope and assumptions match.
 - Added eight checks for prior work and alternatives. Reviews separate technical novelty from adoption value and compare mutually exclusive uses of limited resources.
 - Updated the worked example and offline checks. Earlier evaluation results remain tied to the versions tested.
 

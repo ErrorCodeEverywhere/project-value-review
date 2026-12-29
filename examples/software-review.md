@@ -2,7 +2,7 @@
 
 **Decision.** Keep the check-in flow and stop the equivalent rewrite. Keep the rollout paused. If authorized, limit the next step to station labels and reassess after a second operating cycle.
 
-This is an edited teaching example, separate from the comparison. A fictional lending desk wants volunteers to complete check-in and returns unaided. This is a supplied brief, with no repository or independent market research. No previous rating was provided. All hours below include future support and verification. No action is authorized.
+This is an edited teaching example, separate from the comparison. A fictional lending desk wants volunteers to complete check-in and returns unaided. This is a supplied brief, with no repository or independent market research. No previous rating was provided. Treat each option’s stated cost as fixed for this exercise. Costs include verification and one year of support. No action is authorized.
 
 ## What the evidence supports
 
@@ -14,41 +14,41 @@ This is an edited teaching example, separate from the comparison. A fictional le
 
 ## Whole project first
 
-Seven levels, from 🟣 极高 (exceptional), 🔵 高 (high), 🟢 较高 (above average), 🟡 中 (moderate), 🟠 较低 (below average), 🔴 低 (low) to 🟤 极低 (minimal). ⚪ 未验证 means unverified, ⚪ 未开发 unbuilt, ➖ 不适用 out of scope. Confidence follows the order of the four ratings (now, plan, vision, next investment). 充分 means strong, 有限 limited, 薄弱 weak and — ungraded.
+Seven levels, from 🟣 极高 (exceptional), 🔵 高 (high), 🟢 较高 (above average), 🟡 中 (moderate), 🟠 较低 (below average), 🔴 低 (low) to 🟤 极低 (minimal). ⚪ 未验证 means unverified, ⚪ 未开发 unbuilt, ➖ 不适用 out of scope. Confidence follows the five columns in order. Four ratings cover the present, the plan, the vision and the expected net benefit. The fifth column reports effort and cost in their own units. 充分 means strong, 有限 limited, 薄弱 weak and — ungraded.
 
-The 20 rows below cover one year at three fictional desks. The plan adds station labels. The vision assumes shared identifiers work for the same users over a comparable operating year. The next investment is the label rollout, compared with the best feasible alternative. The vision does not authorize it. The opportunity-cost row asks which other project would lose the 12 hours. Higher ratings favor affordable upkeep, controlled risk, difficulty of matching the result and a better use of scarce resources. No costs are counted twice.
+The 20 rows below cover one year at three fictional desks. The plan adds station labels. The vision assumes shared identifiers work for the same users over a comparable operating year. Compare a label rollout with continued manual selection, the best alternative in the brief. The same 12 staff-hours cover the whole rollout wherever shown. Rows for work outside that estimate have no separate cost evidence. The vision does not authorize it. The opportunity-cost row asks which other project would lose the 12 hours. Higher ratings favor affordable upkeep, controlled risk, difficulty of matching the result and a better use of scarce resources. No costs are counted twice.
 
-| Dimension | Now | Plan | Full vision | Next investment | Confidence (now / plan / vision / next) | What would change the assessment |
-|---|---|---|---|---|---|---|
-| Strength of need | 🟢 较高 | 🟢 较高 | 🟢 较高 | ➖ 不适用 | 有限 / 有限 / 有限 / — | Five of 20 weekly cross-site returns require help. The plan addresses this need without changing its underlying frequency assumption. |
-| Practical value | 🟡 中 | 🟢 较高 | 🔵 高 | 🟢 较高 | 充分 / 有限 / 薄弱 / 有限 | The pilot supports labels. A stable identifier could also handle renaming. Check exceptions before expanding. |
-| Personal use | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | — / — / — / — | Volunteer activity cannot establish the owner's own use. |
-| Learning and skill growth | ➖ 不适用 | ➖ 不适用 | ➖ 不适用 | ➖ 不适用 | — / — / — / — | The brief sets no personal training goal. |
-| Development feasibility | 🟢 较高 | 🟢 较高 | ⚪ 未验证 | 🟡 中 | 有限 / 有限 / — / 有限 | Ten pilot cases support a label rollout. The staffing and integration effort for shared identifiers are unknown. |
-| Engineering | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | — / — / — / — | Inspect integration and failure recovery. |
-| Maintenance and operating costs | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | — / — / — / — | The estimate includes support but gives no recurring budget or peak load. |
-| Risk and safety | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | — / — / — / — | All options assume the same protections. Verify incorrect-item handling and recovery before removing supervision. |
-| Innovation | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | — / — / — / — | Compare the closest implementation |
-| Research | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | — / — / — / — | Specify a testable question and control |
-| Evidence quality and validation maturity | 🟡 中 | 🟡 中 | ⚪ 未验证 | ⚪ 未验证 | 有限 / 有限 / — / — | The logs and pilot cover actual desk work in the scenario. Independent replication and sustained savings remain untested. |
-| Technical barriers to replication | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | — / — / — / — | A buyer's integration cost does not establish a competitor's cost to reproduce the effect. |
-| Competition | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | — / — / — / — | Observe actual switching |
-| Profitability | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | — / — / — / — | Measure transactions and service cost |
-| Acquisition | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | — / — / — / — | Establish buyer demand and transferability |
-| Open source | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | — / — / — / — | Check redistribution and external setup |
-| Future potential | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | — / — / — / — | A frequency range alone cannot establish how labels will fare after a platform change. |
-| Strategic synergies | ➖ 不适用 | ➖ 不适用 | ➖ 不适用 | ➖ 不适用 | — / — / — / — | The brief covers only one project. |
-| Portfolio | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | — / — / — / — | Establish individual ownership and contribution |
-| Opportunity cost | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | — / — / — / — | The next best use of staff time and the cost of sustaining the full system are unknown. |
+| Dimension | Now | Plan | Full vision | Expected net benefit | Effort and implementation cost | Confidence (now / plan / vision / net benefit / cost) | What would change the assessment |
+|---|---|---|---|---|---|---|---|
+| Strength of need | 🟢 较高 | 🟢 较高 | 🟢 较高 | ➖ 不适用 | ➖ 不适用 | 有限 / 有限 / 有限 / — / — | Five of 20 weekly cross-site returns require help. The plan addresses this need without changing its underlying frequency assumption. |
+| Practical value | 🟡 中 | 🟢 较高 | 🔵 高 | 🟢 较高 (13 hours saved) | 12 staff-hours shared | 充分 / 有限 / 薄弱 / 有限 / 充分 | The pilot supports labels. A stable identifier could also handle renaming. Check exceptions before expanding. |
+| Personal use | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | — / — / — / — / — | Volunteer activity cannot establish the owner's own use. |
+| Learning and skill growth | ➖ 不适用 | ➖ 不适用 | ➖ 不适用 | ➖ 不适用 | ➖ 不适用 | — / — / — / — / — | The brief sets no personal training goal. |
+| Development feasibility | 🟢 较高 | 🟢 较高 | ⚪ 未验证 | ⚪ 未验证 | 12 staff-hours shared | 有限 / 有限 / — / — / 充分 | The pilot supports feasibility. No separate gain in development capacity has been demonstrated. The effort for shared identifiers is unknown. |
+| Engineering | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | 12 staff-hours shared | — / — / — / — / 充分 | Inspect integration and failure recovery. |
+| Maintenance and operating costs | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | 12 staff-hours shared | — / — / — / — / 充分 | The estimate includes support but gives no recurring budget or peak load. |
+| Risk and safety | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | 12 staff-hours shared | — / — / — / — / 充分 | All options assume the same protections. Verify incorrect-item handling and recovery before removing supervision. |
+| Innovation | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | — / — / — / — / — | Compare the closest implementation |
+| Research | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | — / — / — / — / — | Specify a testable question and control |
+| Evidence quality and validation maturity | 🟡 中 | 🟡 中 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | 有限 / 有限 / — / — / — | The logs and pilot cover actual desk work in the scenario. Independent replication and sustained savings remain untested. |
+| Technical barriers to replication | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | — / — / — / — / — | A buyer's integration cost does not establish a competitor's cost to reproduce the effect. |
+| Competition | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | — / — / — / — / — | Observe actual switching |
+| Profitability | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | — / — / — / — / — | Measure transactions and service cost |
+| Acquisition | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | — / — / — / — / — | Establish buyer demand and transferability |
+| Open source | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | — / — / — / — / — | Check redistribution and external setup |
+| Future potential | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | — / — / — / — / — | A frequency range alone cannot establish how labels will fare after a platform change. |
+| Strategic synergies | ➖ 不适用 | ➖ 不适用 | ➖ 不适用 | ➖ 不适用 | ➖ 不适用 | — / — / — / — / — | The brief covers only one project. |
+| Portfolio | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | — / — / — / — / — | Establish individual ownership and contribution |
+| Opportunity cost | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | 12 staff-hours shared | — / — / — / — / 充分 | The next best use of staff time and the cost of sustaining the full system are unknown. |
 
 ## Decisions by component
 
-The same three desks, one-year horizon and four confidence positions apply. Both the plan and the vision retain check-in. Only the vision includes shared identifiers. The fourth rating assesses each named spending proposal against its own best alternative.
+The same three desks, one-year horizon and five confidence positions apply. Both the plan and the vision retain check-in. Only the vision includes shared identifiers. Compare each proposal against keeping the current process. Cost includes verification and first-year support. Net savings assume the stated usage and pilot effectiveness.
 
-| Component and proposal | Now | Plan | Full vision | Next investment | Confidence (now / plan / vision / next) | Decision |
-|---|---|---|---|---|---|---|
-| Check-in, equivalent rewrite | 🔵 高 | 🔵 高 | 🔵 高 | 🟤 极低 | 充分 / 充分 / 有限 / 充分 | Maintain the current version |
-| Returns, station labels | 🟡 中 | 🟢 较高 | 🔵 高 | 🟢 较高 | 充分 / 有限 / 薄弱 / 有限 | Keep the pause pending approval. Limit any future rollout to labels. |
+| Component and proposal | Now | Plan | Full vision | Expected net benefit | Effort and implementation cost | Confidence (now / plan / vision / net benefit / cost) | Decision |
+|---|---|---|---|---|---|---|---|
+| Check-in, equivalent rewrite | 🔵 高 | 🔵 高 | 🔵 高 | 🟤 极低 (at least 86 hours lost) | 90 staff-hours | 充分 / 充分 / 有限 / 充分 / 充分 | Maintain the current version |
+| Returns, station labels | 🟡 中 | 🟢 较高 | 🔵 高 | 🟢 较高 (13 hours saved) | 12 staff-hours | 充分 / 有限 / 薄弱 / 有限 / 充分 | Keep the pause pending approval. Limit any future rollout to labels. |
 
 The rewrite loses at least 86 hours against keeping the existing flow. There is no head-to-head proof of exceptional performance. Reopen the decision if the current version starts misrecording returns or maintenance changes materially.
 

@@ -12,23 +12,26 @@ A read-only [Agent Skill](https://agentskills.io/specification) for evaluating o
 
 Most review prompts tell you whether a feature is important or whether code looks clean. They rarely stop you from spending weeks rewriting something that already works.
 
-In the [fictional lending desk example](examples/software-review.md), three desks handled 660 check-ins without error. A rewrite would cost 90 hours to save at most four in one year. The paused plan keeps check-in and adds station labels to returns, potentially saving 13 hours net over the same period. The full vision also lets volunteers identify items across renamed stations, provided all desks can read a stable identifier.
+In the [fictional lending desk example](examples/software-review.md), three desks handled 660 check-ins without error. A rewrite would cost 90 hours to save at most four in one year. The paused plan keeps check-in and adds station labels to returns, potentially saving 13 hours net over the same period. The full vision also lets volunteers identify items across renamed stations, provided all desks can read a stable identifier. Both proposals below use the existing workflow as the baseline. Estimates cover staff time in year one, including rollout, verification and support. Labels could save 25 hours before costs if the pilot effect lasts.
 
-| Proposal | Now | Plan | Full vision | Next investment | Confidence (now / plan / vision / next) | Decision |
-|---|---|---|---|---|---|---|
-| Rewrite check-in | 🔵 高 | 🔵 高 | 🔵 高 | 🟤 极低 | Strong / Strong / Limited / Strong | Keep existing check-in |
-| Add labels to returns | 🟡 中 | 🟢 较高 | 🔵 高 | 🟢 较高 | Strong / Limited / Weak / Limited | Keep paused until approved, then limit rollout to labels |
+| Proposal | Now | Plan | Full vision | Expected net benefit | Effort and implementation cost | Confidence (now / plan / vision / net benefit / cost) | Decision |
+|---|---|---|---|---|---|---|---|
+| Rewrite check-in | 🔵 高 | 🔵 高 | 🔵 高 | 🟤 极低 (at least 86 hours lost) | 90 staff-hours | Strong / Strong / Limited / Strong / Strong | Keep existing check-in |
+| Add labels to returns | 🟡 中 | 🟢 较高 | 🔵 高 | 🟢 较高 (13 hours saved) | 12 staff-hours | Strong / Limited / Weak / Limited / Strong | Keep paused until approved, then limit rollout to labels |
 
 In this excerpt, 🔵 高 means high, 🟢 较高 above average, 🟡 中 moderate and 🟤 极低 minimal. The pilot tested labels only. A conflicting catalog would weaken the case for the full vision.
 
 ## What a review produces
 
-Full reviews cover **20 dimensions in five groups**. Both the project and its components use four rating columns, each with its own confidence level. There is no weighted total.
+Full reviews cover **20 dimensions in five groups**. Project, component and follow-up reviews use five assessment columns. The first four use a seven-level scale. The fifth lists resources. Each has its own confidence level. There is no weighted total.
 
 1. **Current performance** covers what works today.
 2. **Planned outcome** estimates what the entire valid roadmap can deliver, even during a pause.
 3. **Full vision** estimates potential value if the intended capabilities work. The review names assumptions and what would undermine them. This rating does not predict delivery odds or guarantee adoption.
-4. **Next investment** compares the next specific commitment with the best feasible alternative, including risk, cost and the opportunity forgone.
+4. **Expected net benefit** compares the proposed work with the best feasible alternative over the same period. Deduct each option’s costs from its benefits before comparing the two. State risks and assumptions.
+5. **Effort and implementation cost** lists the proposal’s own staff time, cash outlay, recurring support, dependencies and lead time. Count these costs once.
+
+If another option saved the same 25 hours and required only nine, labels would lose three hours against it. Labels would still require 12 staff-hours. When a row describes a need without proposing any action, mark both final columns as inapplicable. If the benefit is uncertain, report known costs separately.
 
 | Group | Four dimensions in a full review |
 |---|---|
@@ -43,7 +46,7 @@ Higher ratings mean more affordable upkeep, better control of risks, greater dif
 The [eight checks for prior work and alternatives](skills/project-review/references/evidence-and-decisions.md) inform these ratings. They add no extra points. Compare keeping, adopting, adapting and building for the same goal, then ask what other goal would lose the time or money. Count each cost once.
 
 - **Module-level investment decisions next:** connects individual components to observable outcomes, separating *what to do with existing work* (keep, reuse, retire) from *whether to fund the next step* (invest, validate first, defer, stop).
-- **Evidence limits.** Missing evidence gets an unverified status (`⚪ 未验证`). A compelling vision can coexist with a decision to defer investment. In older three-column reports, the last rating maps to the fourth column. Assess the vision independently.
+- **Evidence limits.** Missing evidence gets an unverified status (`⚪ 未验证`). A compelling vision can coexist with a decision to defer investment. Compare old investment ratings with column four only when the action, baseline, period and cost coverage match. Look up missing cost or vision evidence separately.
 - **Blind-first historical calibration:** records an independent initial assessment before comparing against older reviews, preventing silent anchoring to outdated scores.
 
 ## Quick start
@@ -56,7 +59,7 @@ Requires Node.js 22.20+ and the [skills CLI](https://github.com/vercel-labs/skil
 npx --yes skills@1.12.2 add ErrorCodeEverywhere/project-value-review --skill project-review -a codex -y --copy
 ~~~
 
-The four-column, 20-dimension rubric is on the default branch. The [older tagged version (`v0.1.0-rc.2`)](https://github.com/ErrorCodeEverywhere/project-value-review/tree/v0.1.0-rc.2/skills/project-review) retains the earlier rubric.
+The five-column, 20-dimension rubric is on the default branch. The [older tagged version (`v0.1.0-rc.2`)](https://github.com/ErrorCodeEverywhere/project-value-review/tree/v0.1.0-rc.2/skills/project-review) retains the earlier rubric.
 
 <details>
 <summary>Manual install (PowerShell / macOS / Linux)</summary>
@@ -101,7 +104,7 @@ For cleaner historical calibration, request the initial review in turn 1 and sha
 
 ## Evaluation & honest limits
 
-The recorded pilot used the earlier rubric. It compared six approaches across four fictional cases, evidence updates and an exploratory interaction case. The results do not establish how well the 20-dimension version performs.
+The recorded pilot used the earlier rubric. It compared six approaches across four fictional cases, evidence updates and an exploratory interaction case. The results do not establish how well the five-column, 20-dimension version performs.
 
 - **Key finding:** All six methods made the same eight go/no-go decisions on the core cases. On the exploratory case, the full and ablated skills laid out module interaction arithmetic explicitly, while plain and external methods reached equivalent checks under a looser arithmetic interpretation. The full skill also produced the longest output.
 - **What this means in practice:** The pilot does **not** prove higher decision accuracy over a well-crafted short prompt. Use a quick prompt for straightforward, one-off questions. Reach for `project-review` when a project spans multiple iterations, has conflicting past assessments, or needs a structured, auditable decision trail across engineering, research, and career trade-offs.
