@@ -42,7 +42,7 @@ One fictional lending system, pilot version 1, year one at three desks. Check-in
 
 ## Evidence and alternatives
 
-This teaching example uses a supplied fictional brief. Costs are fixed for the exercise. Volunteers should complete check-in and returns unaided. There is no repository, prior rating or independent market study. No action is authorized.
+This teaching example uses a supplied fictional brief. Rollout costs are fixed for the exercise. Volunteers should complete check-in and returns unaided. There is no repository, prior rating or independent market study. No action is authorized.
 
 - Desk logs cover three locations and six months. All 600 standard and 60 damaged-code check-ins completed correctly. A rewrite costs 90 hours and saves at most four over the next year. A free equivalent takes five hours to migrate.
 - Cross-site returns happen 20 times a week. Five require a supervisor to choose between duplicate names. A station label resolved all ten duplicates in a two-week pilot. It saved six minutes per affected return after handling time. The current plan keeps check-in and adds the label. The rewrite is a separate proposal. Rollout is paused, but the plan remains in force.
@@ -51,6 +51,10 @@ This teaching example uses a supplied fictional brief. Costs are fixed for the e
 - Career, publication, market adoption, profitability and a sale are interests, with no supporting records. No outside benchmarks or distribution terms were provided.
 
 Check-in already works in the recorded cases. There is no direct evidence of exceptional performance against a strong substitute. Reopen the decision if check-in errors recur or maintenance costs change materially.
+
+**Check the acceptance rule.** Fewer calls to a supervisor could also mean that volunteers chose the wrong station without asking. Compare the recorded destination with an independently approved station list, including duplicate names. Keep unresolved cases in the count. The brief does not supply that audit, so fewer calls alone cannot establish correct returns.
+
+**Observed period and forecast.** Ten affected returns at six minutes each give one staff-hour of reported savings during the pilot. Pilot setup and review time are missing, so the pilot’s realized net benefit is ⚪ 未验证. The following first-year calculation assumes correct returns and includes the stated rollout costs.
 
 For returns, 5 × 50 × 0.1 = 25 hours saved before implementation. Net hours versus manual selection are 0 for keeping, 13 for labels, −10 for adoption and −55 for building. At the stated frequency bounds labels save 6.75 to 19.25 hours **if effectiveness persists**. Two weeks do not establish that. There is no evidence that rewriting check-in helps labels work.
 

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Check the evidence behind acceptance criteria and whether passing predicts the intended outcome. Compare full-period totals, including failures and overhead, and distinguish observed net benefit from forecasts.
+
 - Identify projects and components before scoring. Independent projects get a named comparison and a complete assessment each. A new worked example and offline checks guard against pooled ratings, missing dimensions and misattributed rows.
 
 - Full reviews cover 20 dimensions in five groups. Project, component and follow-up tables separate current performance, planned outcome, full vision, expected net benefit and implementation cost. Each has its own confidence level.

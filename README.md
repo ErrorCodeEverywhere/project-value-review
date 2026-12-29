@@ -21,6 +21,8 @@ This component excerpt ranks proposals by net staff time saved in year one, assu
 
 In this excerpt, 🔵 高 means high, 🟢 较高 above average, 🟡 中 moderate and 🟤 极低 minimal. The pilot tested labels only. A conflicting catalog would weaken the case for the full vision.
 
+Check the acceptance criteria against the original goal. Verify the answer key or approval record independently. Two versions can agree on the same mistake. If a metric improves while the user’s outcome gets worse, explain the discrepancy before recommending adoption.
+
 ## What a review produces
 
 Before rating anything, identify each project, version, use case and acceptance criterion. A short decision summary leads straight to the assessment tables. Evidence and alternatives follow the tables. Close with actions and review triggers.
@@ -34,7 +36,7 @@ Project, component and follow-up reviews use five columns. The first four use a 
 1. **Current performance** covers what works today.
 2. **Planned outcome** estimates what the entire valid roadmap can deliver, even during a pause.
 3. **Full vision** evaluates each dimension under stated assumptions. Name the beneficiary and what the judgment includes and excludes. Practical value covers quality, rework and sustained use. Delivery odds, novelty, research contributions, costs and profit each need their own evidence.
-4. **Expected net benefit** compares the proposed work with the best feasible alternative over the same period. Deduct each option’s costs from its benefits before comparing the two. State risks and assumptions.
+4. **Expected net benefit** compares the proposal with the best feasible alternative after both options’ full costs over the same period. Separate observed totals from projections. Include failed attempts, rework and overhead once. Report unknowns and the break-even point when they affect the decision.
 5. **Effort and implementation cost** lists the proposal’s own staff time, cash outlay, recurring support, dependencies and lead time. Count these costs once.
 
 If another option saved the same 25 hours and required only nine, labels would lose three hours against it. Labels would still require 12 staff-hours. When a row describes a need without proposing any action, mark both final columns as inapplicable. If the benefit is uncertain, report known costs separately.
