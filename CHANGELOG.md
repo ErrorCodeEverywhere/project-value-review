@@ -6,7 +6,8 @@
 - The fourth column rates the proposed work against the best feasible alternative after costs. The fifth reports resources in their original units. Old ratings cannot establish how much work a proposal requires.
 - A pause limits action while an existing roadmap can still be evaluated. Compare earlier investment ratings only when their scope and assumptions match.
 - Added eight checks for prior work and alternatives. Reviews separate technical novelty from adoption value and compare mutually exclusive uses of limited resources.
-- Updated the worked example and offline checks. Earlier evaluation results remain tied to the versions tested.
+- Put a short decision summary directly before the overall assessment, followed by the component table, detailed evidence and a concise conclusion. Updated the examples and offline checks for that order.
+- Explain the purpose and basis of rankings, the scope of each vision rating and when keeping a feature separate beats integrating it. Earlier evaluation results remain tied to the versions tested.
 
 ## [0.1.0-rc.2](https://github.com/ErrorCodeEverywhere/project-value-review/releases/tag/v0.1.0-rc.2) · 2026-12-27 · Pre-release
 

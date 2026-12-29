@@ -105,6 +105,41 @@ def check_review_tables(text, expected, *, language="en"):
     require(sizes == expected, f"Expected review table sizes {expected}, found {sizes}")
 
 
+def check_report_layout(text, *, full):
+    """Check the published examples, without scoring free-form user reports."""
+    blocks = re.split(r"\n\s*\n", text.strip())
+    require(blocks[0].startswith("# ") and len(blocks) >= 6, "Missing report title or sections")
+    summary = "**Summary.** " if full else "**摘要。** "
+    require(blocks[1].startswith(summary) and blocks[1][len(summary):].strip(), "Missing short summary")
+    require(len(blocks[1]) <= (480 if full else 250), "Example summary is too long")
+    tables = [i for i, b in enumerate(blocks) if b.startswith("|")]
+    # Only a table heading (in the full example), scope note and legend may precede the ratings.
+    first = 5 if full else 4
+    require(tables and tables[0] == first, "Put the assessment immediately after the summary")
+    require(all(level in blocks[first - 1] for level in (*LEVELS, *STATES)), "Missing rating legend")
+    require(not blocks[first - 2].startswith("#"), "A scope note must precede the legend")
+    if not full:
+        require(len(tables) == 1 and blocks[-1].startswith("**最终建议与下次复评。**"),
+                "Short example needs one review and a closing decision")
+        return
+    require(blocks[2].startswith("## Whole-project") and blocks[first].startswith("| Dimension |"),
+            "Expected the overall assessment first")
+    require(tables == [first, first + 3] and blocks[tables[1]].startswith("| Component and proposal |"),
+            "Put the component table before detailed evidence")
+    basis = blocks[first + 2]
+    require(blocks[first + 1].startswith("## Component priorities") and
+            basis.startswith("**Ranking basis.**") and "weights" in basis and "Novelty" in basis,
+            "Explain ranking priorities, weights and the role of novelty")
+    require("Practical value" in blocks[first - 2] and "profit" in blocks[first - 2],
+            "Explain the scope of the practical vision rating")
+    require(blocks[tables[1] + 1].startswith("## Evidence and alternatives"), "Missing evidence section")
+    require(blocks[-2] == "## Decision and next review" and blocks[-1].strip() and
+            not blocks[-1].startswith("#"), "End with a short decision and review trigger")
+    require("## Integration decision" in blocks[tables[1] + 2:-2], "Missing separate integration decision")
+    integration = blocks[blocks.index("## Integration decision") + 1]
+    require(integration and not integration.startswith("#"), "Explain the choice to integrate or abstain")
+
+
 def check_dimensions(entry, rubric, guide, example):
     """Keep the declared scope, seven anchors and worked review in sync."""
     groups = re.findall(r"(?m)^ +[-*] \*\*(.+?)\*\*[^\S\n]+(.+?)。$", entry)
@@ -131,6 +166,7 @@ def check_dimensions(entry, rubric, guide, example):
     check_review_tables(entry, [0], language="full")
     check_review_tables(guide, [2], language="zh")
     check_review_tables(example, [20, 2])
+    check_report_layout(example, full=True)
 
 
 def check_portable():
@@ -169,7 +205,10 @@ def main():
     check_review_tables((ROOT / "README.md").read_text(encoding="utf8"), [2])
     for topic, size in (("game", 1), ("physical-product", 2), ("research", 1)):
         path = ROOT / "examples" / (topic + "-review.md")
-        check_review_tables(path.read_text(encoding="utf8"), [size], language="zh")
+        example = path.read_text(encoding="utf8")
+        check_review_tables(example, [size], language="zh")
+        check_report_layout(example, full=False)
+    print("Summary, formal tables, ranking basis, evidence, integration and conclusion order OK")
     print("Five groups, twenty dimensions, four ratings, separate cost and five confidence entries OK")
     check_portable()
     print("Local links, tables, standalone copy, export and error cases OK")

@@ -10,24 +10,26 @@ A read-only [Agent Skill](https://agentskills.io/specification) for evaluating o
 
 ## Why it exists
 
-Most review prompts tell you whether a feature is important or whether code looks clean. They rarely stop you from spending weeks rewriting something that already works.
+In the [fictional lending desk example](examples/software-review.md), three desks handled 660 check-ins without error. Keep check-in unchanged. A two-week trial suggests that labels could help with returns, but the rollout remains paused.
 
-In the [fictional lending desk example](examples/software-review.md), three desks handled 660 check-ins without error. A rewrite would cost 90 hours to save at most four in one year. The paused plan keeps check-in and adds station labels to returns, potentially saving 13 hours net over the same period. The full vision also lets volunteers identify items across renamed stations, provided all desks can read a stable identifier. Both proposals below use the existing workflow as the baseline. Estimates cover staff time in year one, including rollout, verification and support. Labels could save 25 hours before costs if the pilot effect lasts.
+This component excerpt ranks proposals by net staff time saved in year one, assuming correct returns and supervisor fallback. Both use the current process as the baseline and include rollout, verification and support. There are no numerical weights. Novelty and resale value do not affect this ranking. The vision covers unaided completion if stable identifiers remain readable after stations change names.
 
 | Proposal | Now | Plan | Full vision | Expected net benefit | Effort and implementation cost | Confidence (now / plan / vision / net benefit / cost) | Decision |
 |---|---|---|---|---|---|---|---|
-| Rewrite check-in | 🔵 高 | 🔵 高 | 🔵 高 | 🟤 极低 (at least 86 hours lost) | 90 staff-hours | Strong / Strong / Limited / Strong / Strong | Keep existing check-in |
 | Add labels to returns | 🟡 中 | 🟢 较高 | 🔵 高 | 🟢 较高 (13 hours saved) | 12 staff-hours | Strong / Limited / Weak / Limited / Strong | Keep paused until approved, then limit rollout to labels |
+| Rewrite check-in | 🔵 高 | 🔵 高 | 🔵 高 | 🟤 极低 (at least 86 hours lost) | 90 staff-hours | Strong / Strong / Limited / Strong / Strong | Keep existing check-in |
 
 In this excerpt, 🔵 高 means high, 🟢 较高 above average, 🟡 中 moderate and 🟤 极低 minimal. The pilot tested labels only. A conflicting catalog would weaken the case for the full vision.
 
 ## What a review produces
 
-Full reviews cover **20 dimensions in five groups**. Project, component and follow-up reviews use five assessment columns. The first four use a seven-level scale. The fifth lists resources. Each has its own confidence level. There is no weighted total.
+A short summary gives the recommendation, strongest evidence and main uncertainty. The first table immediately assesses the **20 dimensions in five groups**. The component table follows. Detailed research, experiments, counterexamples and alternatives come after both tables. The conclusion states what to do and when to reconsider.
+
+Project, component and follow-up reviews use five columns. The first four use a seven-level scale. The fifth lists resources. Each has its own confidence level. There is no weighted total.
 
 1. **Current performance** covers what works today.
 2. **Planned outcome** estimates what the entire valid roadmap can deliver, even during a pause.
-3. **Full vision** estimates potential value if the intended capabilities work. The review names assumptions and what would undermine them. This rating does not predict delivery odds or guarantee adoption.
+3. **Full vision** evaluates each dimension under stated assumptions. Name the beneficiary and what the judgment includes and excludes. Practical value covers quality, rework and sustained use. Delivery odds, novelty, research contributions, costs and profit each need their own evidence.
 4. **Expected net benefit** compares the proposed work with the best feasible alternative over the same period. Deduct each option’s costs from its benefits before comparing the two. State risks and assumptions.
 5. **Effort and implementation cost** lists the proposal’s own staff time, cash outlay, recurring support, dependencies and lead time. Count these costs once.
 
@@ -43,9 +45,11 @@ If another option saved the same 25 hours and required only nine, labels would l
 
 Higher ratings mean more affordable upkeep, better control of risks, greater difficulty matching the result and a better use of scarce resources. A serious unresolved risk can block rollout regardless of the other ratings. The [rubric](skills/project-review/references/rating-criteria.md) distinguishes project validation from confidence in the review. A well-documented negative result can have strong evidence.
 
-The [eight checks for prior work and alternatives](skills/project-review/references/evidence-and-decisions.md) inform these ratings. They add no extra points. Compare keeping, adopting, adapting and building for the same goal, then ask what other goal would lose the time or money. Count each cost once.
+The [eight checks for prior work and alternatives](skills/project-review/references/evidence-and-decisions.md) inform the review without adding points. Count shared costs once.
 
-- **Module-level investment decisions next:** connects individual components to observable outcomes, separating *what to do with existing work* (keep, reuse, retire) from *whether to fund the next step* (invest, validate first, defer, stop).
+- **Explain rankings.** Choosing a tool, choosing a research question and estimating long-term potential can give different orders. State the objective, decisive factors, exclusions, role of novelty and any weights or their absence. Explain close calls. Tie or group options when the evidence cannot separate them.
+- **Justify integration separately.** Compare keeping the current process, using a checklist or occasional script, adopting a tool, adapting one and building from scratch. A permanent addition needs enough extra value to justify setup, interface complexity, support, privacy and the improvements it displaces. Leaving the host unchanged is a valid decision.
+- **Separate retention from funding.** Keep useful work even when the next step should wait or stop.
 - **Evidence limits.** Missing evidence gets an unverified status (`⚪ 未验证`). A compelling vision can coexist with a decision to defer investment. Compare old investment ratings with column four only when the action, baseline, period and cost coverage match. Look up missing cost or vision evidence separately.
 - **Blind-first historical calibration:** records an independent initial assessment before comparing against older reviews, preventing silent anchoring to outdated scores.
 
@@ -109,7 +113,7 @@ The recorded pilot used the earlier rubric. It compared six approaches across fo
 - **Key finding:** All six methods made the same eight go/no-go decisions on the core cases. On the exploratory case, the full and ablated skills laid out module interaction arithmetic explicitly, while plain and external methods reached equivalent checks under a looser arithmetic interpretation. The full skill also produced the longest output.
 - **What this means in practice:** The pilot does **not** prove higher decision accuracy over a well-crafted short prompt. Use a quick prompt for straightforward, one-off questions. Reach for `project-review` when a project spans multiple iterations, has conflicting past assessments, or needs a structured, auditable decision trail across engineering, research, and career trade-offs.
 
-Read the full methodology, transcripts, and limitations in [benchmarks/README.md](benchmarks/README.md) and the earlier calibration suite in [validation/protocol.md](validation/protocol.md). You can verify all local links, exports, and recorded counts offline with:
+Read the full methodology, transcripts, and limitations in [benchmarks/README.md](benchmarks/README.md) and the earlier calibration suite in [validation/protocol.md](validation/protocol.md). The offline checks cover the example report order, rating tables, local links, exports and recorded counts. Run the following command from the repository root.
 
 ~~~sh
 python -I -B tools/verify.py

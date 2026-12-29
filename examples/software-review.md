@@ -1,22 +1,12 @@
 # When the best component is already finished
 
-**Decision.** Keep the check-in flow and stop the equivalent rewrite. Keep the rollout paused. If authorized, limit the next step to station labels and reassess after a second operating cycle.
+**Summary.** Keep check-in unchanged. If the pause is lifted, test station labels before funding anything else. They could save 13 staff-hours in year one if the two-week pilot holds up. The equivalent rewrite would lose at least 86 hours. Neither proposal justifies adding a separate dashboard.
 
-This is an edited teaching example, separate from the comparison. A fictional lending desk wants volunteers to complete check-in and returns unaided. This is a supplied brief, with no repository or independent market research. No previous rating was provided. Treat each option’s stated cost as fixed for this exercise. Costs include verification and one year of support. No action is authorized.
+## Whole-project assessment
 
-## What the evidence supports
+Three fictional lending desks, year one. Compare station labels with manual selection. All rows share one 12-hour estimate where indicated. The vision assumes readable, stable identifiers across renamed stations. Practical value covers unaided returns. Novelty, delivery odds and profit require separate evidence.
 
-- Desk logs cover three locations and six months. All 600 standard and 60 damaged-code check-ins completed correctly. A rewrite costs 90 hours and saves at most four over the next year. A free equivalent takes five hours to migrate.
-- Cross-site returns happen 20 times a week. Five require a supervisor to choose between duplicate names. A station label resolved all ten duplicates in a two-week pilot. It saved six minutes per affected return after handling time. The current plan keeps check-in and adds the label. The rewrite is a separate proposal. Rollout is paused, but the plan remains in force.
-- The owner's full vision adds a stable item identifier shared by all three desks, including when stations change names. Assume the identifier survives transfers and all desks can read it. That could remove the remaining name ambiguity. An unreadable tag or an inconsistent catalog would weaken that case. The brief supplies no implementation estimate for this extension.
-- The rollout costs 12 hours. Buying a solution with the same benefit costs 35 hours, building a new system costs 80. All routes preserve the same safeguards. Assume 50 weeks and a ±25% range in frequency. The pilot may not generalize.
-- Career, publication, market adoption, profitability and a sale are interests, with no supporting records. No outside benchmarks or distribution terms were provided.
-
-## Whole project first
-
-Seven levels, from 🟣 极高 (exceptional), 🔵 高 (high), 🟢 较高 (above average), 🟡 中 (moderate), 🟠 较低 (below average), 🔴 低 (low) to 🟤 极低 (minimal). ⚪ 未验证 means unverified, ⚪ 未开发 unbuilt, ➖ 不适用 out of scope. Confidence follows the five columns in order. Four ratings cover the present, the plan, the vision and the expected net benefit. The fifth column reports effort and cost in their own units. 充分 means strong, 有限 limited, 薄弱 weak and — ungraded.
-
-The 20 rows below cover one year at three fictional desks. The plan adds station labels. The vision assumes shared identifiers work for the same users over a comparable operating year. Compare a label rollout with continued manual selection, the best alternative in the brief. The same 12 staff-hours cover the whole rollout wherever shown. Rows for work outside that estimate have no separate cost evidence. The vision does not authorize it. The opportunity-cost row asks which other project would lose the 12 hours. Higher ratings favor affordable upkeep, controlled risk, difficulty of matching the result and a better use of scarce resources. No costs are counted twice.
+**Seven levels** · 🟣 极高 exceptional · 🔵 高 high · 🟢 较高 above average · 🟡 中 moderate · 🟠 较低 below average · 🔴 低 low · 🟤 极低 minimal · ⚪ 未验证 unverified · ⚪ 未开发 unbuilt · ➖ 不适用 outside scope. Confidence in column order is 充分 strong, 有限 limited, 薄弱 weak or — ungraded.
 
 | Dimension | Now | Plan | Full vision | Expected net benefit | Effort and implementation cost | Confidence (now / plan / vision / net benefit / cost) | What would change the assessment |
 |---|---|---|---|---|---|---|---|
@@ -41,21 +31,35 @@ The 20 rows below cover one year at three fictional desks. The plan adds station
 | Portfolio | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | — / — / — / — / — | Establish individual ownership and contribution |
 | Opportunity cost | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | ⚪ 未验证 | 12 staff-hours shared | — / — / — / — / 充分 | The next best use of staff time and the cost of sustaining the full system are unknown. |
 
-## Decisions by component
+## Component priorities for the lending desks
 
-The same three desks, one-year horizon and five confidence positions apply. Both the plan and the vision retain check-in. Only the vision includes shared identifiers. Compare each proposal against keeping the current process. Cost includes verification and first-year support. Net savings assume the stated usage and pilot effectiveness.
+**Ranking basis.** For these three desks, rank by first-year time saved over the current workflow, subject to correct returns and supervisor fallback. No numerical weights. Novelty and sale value are excluded. Labels lead only if the pilot savings persist. Effort includes verification and support. Confidence follows column order.
 
 | Component and proposal | Now | Plan | Full vision | Expected net benefit | Effort and implementation cost | Confidence (now / plan / vision / net benefit / cost) | Decision |
 |---|---|---|---|---|---|---|---|
-| Check-in, equivalent rewrite | 🔵 高 | 🔵 高 | 🔵 高 | 🟤 极低 (at least 86 hours lost) | 90 staff-hours | 充分 / 充分 / 有限 / 充分 / 充分 | Maintain the current version |
 | Returns, station labels | 🟡 中 | 🟢 较高 | 🔵 高 | 🟢 较高 (13 hours saved) | 12 staff-hours | 充分 / 有限 / 薄弱 / 有限 / 充分 | Keep the pause pending approval. Limit any future rollout to labels. |
+| Check-in, equivalent rewrite | 🔵 高 | 🔵 高 | 🔵 高 | 🟤 极低 (at least 86 hours lost) | 90 staff-hours | 充分 / 充分 / 有限 / 充分 / 充分 | Maintain the current version |
 
-The rewrite loses at least 86 hours against keeping the existing flow. There is no head-to-head proof of exceptional performance. Reopen the decision if the current version starts misrecording returns or maintenance changes materially.
+## Evidence and alternatives
+
+This teaching example uses a supplied fictional brief. Costs are fixed for the exercise. Volunteers should complete check-in and returns unaided. There is no repository, prior rating or independent market study. No action is authorized.
+
+- Desk logs cover three locations and six months. All 600 standard and 60 damaged-code check-ins completed correctly. A rewrite costs 90 hours and saves at most four over the next year. A free equivalent takes five hours to migrate.
+- Cross-site returns happen 20 times a week. Five require a supervisor to choose between duplicate names. A station label resolved all ten duplicates in a two-week pilot. It saved six minutes per affected return after handling time. The current plan keeps check-in and adds the label. The rewrite is a separate proposal. Rollout is paused, but the plan remains in force.
+- The owner's full vision adds a stable item identifier shared by all three desks, including when stations change names. Assume the identifier survives transfers and all desks can read it. That could remove the remaining name ambiguity. An unreadable tag or an inconsistent catalog would weaken that case. The brief supplies no implementation estimate for this extension.
+- The rollout costs 12 hours. Buying a solution with the same benefit costs 35 hours, building a new system costs 80. All routes preserve the same safeguards. Assume 50 weeks and a ±25% range in frequency. The pilot may not generalize.
+- Career, publication, market adoption, profitability and a sale are interests, with no supporting records. No outside benchmarks or distribution terms were provided.
+
+Check-in already works in the recorded cases. There is no direct evidence of exceptional performance against a strong substitute. Reopen the decision if check-in errors recur or maintenance costs change materially.
 
 For returns, 5 × 50 × 0.1 = 25 hours saved before implementation. Net hours versus manual selection are 0 for keeping, 13 for labels, −10 for adoption and −55 for building. At the stated frequency bounds labels save 6.75 to 19.25 hours **if effectiveness persists**. Two weeks do not establish that. There is no evidence that rewriting check-in helps labels work.
 
 **Opportunity-cost sensitivity.** At the central estimate, a mutually exclusive project that uses the same 12 staff hours and saves 15 hours net over the year would beat labels by 2 hours. This is a hypothetical threshold example. The desk has yet to identify such a project. Subtracting the 12 hours again would double-count the investment.
 
+## Integration decision
+
+If approved, add the label to the existing return form. A separate dashboard would add another screen, training and ongoing support. The pilot identified no decision that a dashboard would improve over labels and supervisor fallback. Its extra net benefit is ⚪ 未验证. Reconsider only if repeated exceptions across sites require a shared view and a manual exception list proves inadequate.
+
 ## Decision and next review
 
-Keep supervisor fallback. After authorization, cap the pilot at 12 hours. Check ordinary and duplicate returns, wrong selections and actual labor across sites. Reconsider if annualized effective savings reach only 120 avoided interventions or fewer, if duplicate cases still require regular intervention, or if errors appear. Expand only when independent completion and correctness persist through representative cycles. No evidence currently supports a paid rollout.
+Keep the pause. If approved, cap the label trial at 12 staff-hours and review a second operating cycle. At six minutes saved per intervention, 120 avoided interventions a year only cover the cost. Stop expansion at or below that point, if regular intervention remains necessary or if errors appear.
