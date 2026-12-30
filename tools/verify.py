@@ -243,6 +243,7 @@ def main():
     print("Five groups, twenty dimensions, four ratings, separate cost and five confidence entries OK")
     check_portable()
     print("Local links, tables, standalone copy, export and error cases OK")
+    print(run(ROOT / "tools/verify_reuse.py"), end="")
     history = ROOT / "validation/measure.py"
     require("首轮" in run(history), "Original results missing")
     require("全员同档" in run(history, "validation/cross-agent.json"), "Cross-agent data missing")

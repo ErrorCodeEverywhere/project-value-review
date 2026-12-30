@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "as_of": "2026-01-01",
+  "records": {
+    "design-note": {
+      "path": "fictional/decision.md",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  "modules": {
+    "whole-minutes": {
+      "id": "whole-minutes",
+      "need": "Show completed minutes on a display",
+      "provider": "Fictional rehearsal clock",
+      "sources": [
+        "rehearsal-clock"
+      ],
+      "receivers": [
+        "clip-selector"
+      ],
+      "keywords": [
+        "minute display",
+        "duration formatting"
+      ],
+      "level": "Fictional example",
+      "entry": "display_minutes",
+      "source": {
+        "path": "fictional/clock.py",
+        "line": 1,
+        "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "related": [],
+      "contract": "Non-negative integer seconds in, completed minutes out.",
+      "acceptance": "60 and 61 seconds both display as 1 minute.",
+      "limits": "Cannot reconstruct seconds from the displayed value.",
+      "counterexample": "A 60-second limit accepts a 60-second clip and rejects a 61-second clip. Both display as 1 minute.",
+      "candidate_uses": "Clip length preview only",
+      "evidence": "Illustrative values only. No implementation is bundled."
+    }
+  },
+  "projects": {
+    "rehearsal-clock": {
+      "id": "rehearsal-clock",
+      "name": "Fictional rehearsal clock",
+      "status": "Example only",
+      "record": "design-note",
+      "needs": [],
+      "provides": [
+        "whole-minutes"
+      ],
+      "tags": [
+        "rehearsal timer"
+      ],
+      "reason": "A whole-minute display is sufficient for rehearsals.",
+      "revisit": "Check the required precision if the display is used for decisions."
+    },
+    "clip-selector": {
+      "id": "clip-selector",
+      "name": "Fictional clip selector",
+      "status": "Deferred in the example",
+      "record": "design-note",
+      "needs": [
+        "whole-minutes"
+      ],
+      "provides": [],
+      "tags": [
+        "clip length"
+      ],
+      "reason": "The source label loses the seconds required for the cutoff.",
+      "revisit": "Reassess only if original durations become available."
+    }
+  }
+}

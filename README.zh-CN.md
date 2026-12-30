@@ -86,6 +86,20 @@ npx --yes skills@1.12.2 add ErrorCodeEverywhere/project-value-review --skill pro
 
 如果要做更干净的历史复评，建议**第一轮只做首评，第二轮再发旧表**；若旧评已提前出现，评审结果会明确披露独立性受限。卸载时请先确认路径及是否为符号链接，仅删除已安装的副本。
 
+### 可选的本地复用检索
+
+没有目录也可以正常评审。使用 Python 3.11 及以上版本和标准库，在仓库根目录运行下面的命令即可试用[检索脚本](skills/project-review/scripts/reuse_lookup.py)。[虚构目录](examples/reuse-catalog.json)使用示意路径，不含真实项目资料。
+
+~~~sh
+python -I -B -X utf8 skills/project-review/scripts/reuse_lookup.py --catalog examples/reuse-catalog.json --scenario --need "minute display" --offer "duration formatting" --json
+~~~
+
+`--need` 查找候选模块，`--offer` 还会反查可能受益的项目。例如，只显示整分钟的工具可能丢掉后续计算需要的秒数。推荐复用前，先核实输入输出、反例和原停项条件。
+
+个人目录应放在仓库和技能安装目录之外。只在**本机安装副本**的脚本旁放置 `scripts/reuse.local.json`，其中 `path` 为目录文件的绝对路径，`sha256` 为文件原始字节的小写摘要。没有绑定时，评审跳过自动检索。直接运行脚本且没有绑定或显式目录时会报错。显式传入 `--catalog` 会直接读取指定文件，跳过绑定核验，只用于可信目录。
+
+真实来源、关联文件和决定记录应填写绝对路径和 SHA-256 摘要。`--verify` 核验本次选中的引用，更新摘要前须核对发生了什么变化。查询结果可能含本机路径和历史决定。私人查询、结果和绑定文件不随项目分发。离线 Markdown 仅附规则和许可，不含可执行检索程序或目录。
+
 ## 对照评测与真实边界
 
 已有试点评测使用旧版规则，比较了四个虚构项目及其材料更新和一道开放协同题。下列结果不能证明新版 20 维五列评审的实际效果。

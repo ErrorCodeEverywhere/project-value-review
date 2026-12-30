@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add optional, read-only lookup of reusable modules and potential recipients. Verify catalog and source versions locally. Include a fictional catalog and offline checks for use without private data.
+
 - Review new ideas as well as existing projects. Distinguish standalone value, savings from prior work and benefits to other projects. Revisit earlier decisions only when the original constraints change.
 - Separate independent evidence from repeated reports, check total costs and explain which new evidence changes a rating. The five examples illustrate these decisions.
 

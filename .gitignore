@@ -11,3 +11,7 @@ Thumbs.db
 .local/
 dist/
 project-review-portable.md
+
+# Local catalog bindings and private snapshots stay outside the distribution.
+reuse.local.json
+skills/project-review/scripts/catalog-v*.json

@@ -114,6 +114,20 @@ For cleaner historical calibration, request the initial review in turn 1 and sha
 
 *Language & removal notes:* The underlying rule files and rating labels are written in Chinese (as were the pilot evaluation prompts), and you can ask the agent to reply in English or another language. To uninstall, delete only the installed copy after checking whether it is a symlink.
 
+### Optional local reuse lookup
+
+The review works without a catalog. To try the [lookup helper](skills/project-review/scripts/reuse_lookup.py) with Python 3.11+ and the standard library, run these commands from the repository root. The [fictional catalog](examples/reuse-catalog.json) uses illustrative paths and no real project records.
+
+~~~sh
+python -I -B -X utf8 skills/project-review/scripts/reuse_lookup.py --catalog examples/reuse-catalog.json --scenario --need "minute display" --offer "duration formatting" --json
+~~~
+
+`--need` finds candidate modules. `--offer` also looks up projects that might benefit. A display formatter can discard seconds a downstream calculation needs. Check the contract, counterexample and earlier stop condition before recommending reuse.
+
+For personal use, keep a trusted catalog outside the repository and the installed skill. In the **installed copy only**, place a private `scripts/reuse.local.json` beside the helper with two fields, `path` (absolute catalog path) and `sha256` (lowercase digest of the catalog bytes). Without this file the agent skips automatic lookup. A direct invocation without a binding or explicit catalog exits with an error. An explicit `--catalog` selects a trusted file directly and does not check the binding.
+
+Use absolute paths and SHA-256 digests for real sources, associated files and decision records. `--verify` checks the selected references. Review changes before updating a digest. Results can include local paths and prior decisions. Keep private queries, output and bindings out of shared material. The portable Markdown export contains the rules only, with no executable lookup or catalog.
+
 ## Evaluation & honest limits
 
 The recorded pilot used the earlier rubric. It compared six approaches across four fictional cases, evidence updates and an exploratory interaction case. The results do not establish how well the five-column, 20-dimension version performs.
