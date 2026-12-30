@@ -4,7 +4,7 @@
 
 [简体中文](README.zh-CN.md) · [Example Review](examples/software-review.md) · [Benchmark Results](benchmarks/README.md) · [Licence (MITNC-1.0)](LICENSE)
 
-A read-only [Agent Skill](https://agentskills.io/specification) for evaluating ongoing projects after the easy decisions have already been made. It helps developers, researchers, and independent builders separate what is already working from what is actually worth the next investment—using evidence-bound ratings, explicit confidence levels, and blind-first historical calibration.
+A read-only [Agent Skill](https://agentskills.io/specification) for new ideas and existing projects. It assesses the project's own value, how much prior work could reduce the remaining cost, and which other projects could benefit. Full reviews retain the seven-level scale, confidence estimates and an independent assessment before comparison with earlier judgments.
 
 > Repository: `project-value-review` · Installed skill name: `project-review` (`$project-review`)
 
@@ -25,7 +25,9 @@ Check the acceptance criteria against the original goal. Verify the answer key o
 
 ## What a review produces
 
-Before rating anything, identify each project, version, use case and acceptance criterion. A short decision summary leads straight to the assessment tables. Evidence and alternatives follow the tables. Close with actions and review triggers.
+For a new idea, a brief reuse check identifies useful components, remaining work and any earlier decision worth revisiting. For cross-project reuse, check a case where the original behavior and the new requirement could diverge before estimating savings. Full reviews include the same check after the assessment tables. One component may help several projects, or different components may each help a different project. Compare the whole proposal with building just the parts that matter. State when records are unavailable. A recommendation to reconsider leaves any pause in place.
+
+Identify each project, version, use case and acceptance criterion. Open with the main benefit, the biggest limitation and the first change worth considering. Put the assessment tables next. For each claim, show what prior work covers, what remains unresolved and what an improvement would cost. Close with the value worth keeping, the remaining limitation, the next step and the result that would justify continuing or stopping.
 
 - **One product.** Assess the product across 20 dimensions in five groups, then judge how each component affects the shared outcome.
 - **Independent projects.** Start with a named comparison, then give each project its own 20-row, five-column assessment. Ten projects need ten assessments. Never pool or average ratings for a batch or theme.

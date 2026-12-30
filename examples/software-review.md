@@ -1,6 +1,6 @@
 # When the best component is already finished
 
-**Summary.** Keep check-in unchanged. If the pause is lifted, test station labels before funding anything else. They could save 13 staff-hours in year one if the two-week pilot holds up. The equivalent rewrite would lose at least 86 hours. Neither proposal justifies adding a separate dashboard.
+**Summary.** Keep check-in unchanged. All 660 recorded check-ins were correct, but duplicate station names still force volunteers to seek help with returns. If the pause is lifted, test station labels on the return form. They could save 13 staff-hours in year one if the two-week pilot holds up. An equivalent check-in rewrite would lose at least 86 hours. Neither proposal justifies a separate dashboard.
 
 ## Whole-project assessment
 
@@ -62,8 +62,10 @@ For returns, 5 × 50 × 0.1 = 25 hours saved before implementation. Net hours ve
 
 ## Integration decision
 
+**Reuse and earlier decisions.** The return labels could save 13 staff-hours for this lending system alone. The 12-hour rollout estimate already assumes the existing form. The brief gives no separate estimate for replacing it, so the savings attributable to reuse are unknown. All three desks share one workflow. No other project is named as a recipient, and the brief supplies no prior decision that these labels would change. Keep the pause in place.
+
 If approved, add the label to the existing return form. A separate dashboard would add another screen, training and ongoing support. The pilot identified no decision that a dashboard would improve over labels and supervisor fallback. Its extra net benefit is ⚪ 未验证. Reconsider only if repeated exceptions across sites require a shared view and a manual exception list proves inadequate.
 
 ## Decision and next review
 
-Keep the pause. If approved, cap the label trial at 12 staff-hours and review a second operating cycle. At six minutes saved per intervention, 120 avoided interventions a year only cover the cost. Stop expansion at or below that point, if regular intervention remains necessary or if errors appear.
+Keep the reliable check-in workflow and the pause. The two-week pilot is too short to establish lasting savings on returns. If approved, test station labels against manual selection over a second cycle within 12 staff-hours. At six minutes saved per intervention, 120 avoided interventions a year only cover the cost. Stop expansion at or below that point, if regular intervention remains necessary or if errors appear.

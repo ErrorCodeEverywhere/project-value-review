@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Review new ideas as well as existing projects. Distinguish standalone value, savings from prior work and benefits to other projects. Revisit earlier decisions only when the original constraints change.
+- Separate independent evidence from repeated reports, check total costs and explain which new evidence changes a rating. The five examples illustrate these decisions.
+
+- Check cross-project reuse against a distinguishing example before estimating savings. When identical outputs need different results, consider changes beyond output conversion. Flag unresolved requirements explicitly.
+
 - Check the evidence behind acceptance criteria and whether passing predicts the intended outcome. Compare full-period totals, including failures and overhead, and distinguish observed net benefit from forecasts.
 
 - Identify projects and components before scoring. Independent projects get a named comparison and a complete assessment each. A new worked example and offline checks guard against pooled ratings, missing dimensions and misattributed rows.
