@@ -55,6 +55,8 @@ Higher ratings mean more affordable upkeep, better control of risks, greater dif
 
 The [eight checks for prior work and alternatives](skills/project-review/references/evidence-and-decisions.md) inform the review without adding points. Count shared costs once.
 
+**Competitor source review is part of Project Value Review.** For each relevant software capability, trace a comparable implementation and its tests alongside your own before recommending improvements. Record the version, code location, evidence limits, reuse decision and a case that could overturn it. Keep candidates for unbuilt features in the report. A short report can reuse evidence from the same version. Closed or unavailable code stays explicitly unverified. This step is read-only.
+
 - **Explain rankings.** Choosing a tool, choosing a research question and estimating long-term potential can give different orders. State the objective, decisive factors, exclusions, role of novelty and any weights or their absence. Explain close calls. Tie or group options when the evidence cannot separate them.
 - **Justify integration separately.** Compare keeping the current process, using a checklist or occasional script, adopting a tool, adapting one and building from scratch. A permanent addition needs enough extra value to justify setup, interface complexity, support, privacy and the improvements it displaces. Leaving the host unchanged is a valid decision.
 - **Separate retention from funding.** Keep useful work even when the next step should wait or stop.
